@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
+import { Footer } from "@/components/layout/Footer";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -37,6 +38,7 @@ export default function RootLayout({
         <div className="min-h-screen flex flex-col">
           <Header />
           <div className="flex-1 flex flex-col">{children}</div>
+          <Footer />
         </div>
       </body>
     </html>

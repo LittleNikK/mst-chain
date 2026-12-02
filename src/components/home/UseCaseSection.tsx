@@ -46,8 +46,8 @@ const ITEMS = [
     metrics: ["PoSA Consensus", "Low Energy", "MST Scan Audit"],
     image: "/images/section-enterprise.jpg",
     imageCaption: "Publicly Auditable Consensus",
-    href: "https://mstscan.com",
-    external: true,
+    href: "/",
+    external: false,
   },
 ];
 
@@ -121,7 +121,7 @@ export function UseCaseSection() {
       />
 
       {/* Sticky Full-Screen Stage */}
-      <div className="lg:sticky lg:top-0 lg:h-screen w-full flex flex-col justify-center gap-6 lg:gap-8 overflow-hidden py-16 lg:py-0">
+      <div className="lg:sticky lg:top-0 lg:h-screen w-full flex flex-col justify-center gap-6 lg:gap-8 overflow-hidden py-14 sm:py-16 lg:py-0">
         {/* Background Layer 1: Deep Dark Charcoal + Lower-Right Brand Red Glow */}
         <div
           aria-hidden="true"
@@ -135,7 +135,7 @@ export function UseCaseSection() {
         {/* Background Layer 2: Top-Right Corner Square Grid with Subtle Scroll Parallax */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute right-0 top-0 w-[460px] h-[380px] opacity-[0.55] transition-transform duration-700 ease-out"
+          className="pointer-events-none absolute right-0 top-0 w-[260px] h-[220px] sm:w-[460px] sm:h-[380px] opacity-[0.55] transition-transform duration-700 ease-out"
           style={{
             transform: `translateY(${activeIndex * -8}px)`,
             backgroundImage:
@@ -151,7 +151,7 @@ export function UseCaseSection() {
         {/* Background Layer 3: Bottom-Left Corner Square Grid with Subtle Scroll Parallax */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute left-0 bottom-0 w-[460px] h-[380px] opacity-[0.55] transition-transform duration-700 ease-out"
+          className="pointer-events-none absolute left-0 bottom-0 w-[260px] h-[220px] sm:w-[460px] sm:h-[380px] opacity-[0.55] transition-transform duration-700 ease-out"
           style={{
             transform: `translateY(${activeIndex * 8}px)`,
             backgroundImage:
@@ -198,7 +198,7 @@ export function UseCaseSection() {
           }}
         />
 
-        <div className="relative z-10 w-full flex items-center justify-between gap-8 pr-6 sm:pr-10 lg:pr-12">
+        <div className="relative z-10 w-full flex items-center justify-between gap-8 lg:pr-12">
           {/* Left: Smoothly Rotating Circular Dial (01 -> 02 -> 03 -> 04) */}
           <div className="hidden lg:flex items-center relative w-[220px] xl:w-[260px] h-[560px] shrink-0">
             <div
@@ -248,15 +248,15 @@ export function UseCaseSection() {
           </div>
 
           {/* Center: Clean Discrete Step Crossfade (Zero Ghost Text Overlap) */}
-          <div className="flex-1 px-6 sm:px-10 lg:px-4 max-w-[580px]">
+          <div className="flex-1 w-full px-6 sm:px-10 lg:px-4 max-w-[580px] mx-auto lg:mx-0">
             {/* Mobile Step Switcher */}
-            <div className="flex lg:hidden items-center gap-3 mb-6">
+            <div className="flex lg:hidden items-center justify-center flex-wrap gap-2.5 sm:gap-3 mb-6">
               {ITEMS.map((item, idx) => (
                 <button
                   key={item.num}
                   type="button"
                   onClick={() => jumpTo(idx)}
-                  className={`px-3 py-1 text-[12px] font-mono border rounded-full cursor-pointer ${
+                  className={`px-3 py-1 text-[12px] font-mono border rounded-full cursor-pointer transition-colors ${
                     idx === activeIndex
                       ? "border-[#e22b35] text-[#ffffff] bg-[#e22b35]/20"
                       : "border-[#374151] text-[#9AA3A6]"
@@ -267,7 +267,7 @@ export function UseCaseSection() {
               ))}
             </div>
 
-            <div className="relative min-h-[340px] sm:min-h-[360px]">
+            <div className="relative min-h-[370px] sm:min-h-[360px]">
               {ITEMS.map((item, idx) => {
                 const isActive = idx === activeIndex;
                 const isPast = idx < activeIndex;
@@ -276,7 +276,7 @@ export function UseCaseSection() {
                   <div
                     key={item.num}
                     aria-hidden={!isActive}
-                    className={`inset-0 flex flex-col justify-center gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    className={`inset-0 flex flex-col justify-center gap-5 sm:gap-6 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                       idx === 0 ? "relative" : "absolute"
                     } ${
                       isActive
@@ -286,7 +286,7 @@ export function UseCaseSection() {
                           : "opacity-0 translate-y-6 scale-[0.98] pointer-events-none"
                     }`}
                   >
-                    <h2 className="text-[36px] sm:text-[46px] lg:text-[54px] font-black leading-[1.06] tracking-[-0.025em] text-[#ffffff]">
+                    <h2 className="text-[28px] sm:text-[46px] lg:text-[54px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] text-[#ffffff]">
                       <span className="block">{item.headline[0]}</span>
                       <span className="block text-[#e22b35]">
                         {item.headline[1]}
@@ -335,6 +335,38 @@ export function UseCaseSection() {
                           <ArrowRight className="w-4 h-4 text-[#E5E7EB]" />
                         </Link>
                       )}
+                    </div>
+                  </div>
+                );
+              })}
+            </div>
+            {/* Mobile & Tablet Preview Card */}
+            <div className="lg:hidden relative mt-6 h-[200px] sm:h-[250px] w-full rounded-[14px] overflow-hidden border border-white/15 bg-[#14171C]/65">
+              {ITEMS.map((item, idx) => {
+                const isActive = idx === activeIndex;
+                return (
+                  <div
+                    key={item.num}
+                    className={`absolute inset-0 transition-opacity duration-500 ${
+                      isActive ? "opacity-100" : "opacity-0 pointer-events-none"
+                    }`}
+                  >
+                    <img
+                      src={item.image}
+                      alt={item.imageCaption}
+                      className="w-full h-full object-cover"
+                    />
+                    <div
+                      aria-hidden="true"
+                      className="absolute inset-0 bg-gradient-to-t from-[#090A10]/90 via-transparent to-[#090A10]/20"
+                    />
+                    <div className="absolute bottom-3.5 left-4 right-4 flex items-center justify-between">
+                      <span className="text-[11px] font-mono uppercase tracking-wider text-[#c6cccd]">
+                        {item.imageCaption}
+                      </span>
+                      <span className="text-[11px] font-mono text-[#e22b35]">
+                        {item.num}
+                      </span>
                     </div>
                   </div>
                 );

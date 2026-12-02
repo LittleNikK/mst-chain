@@ -5,6 +5,7 @@ import { UseCaseSection } from "@/components/home/UseCaseSection";
 import { Industries } from "@/components/home/Industries";
 import { BuildersSection } from "@/components/home/BuildersSection";
 import { EcosystemSection } from "@/components/home/EcosystemSection";
+import { ScrollToTopButton } from "@/components/home/ScrollToTopButton";
 
 export const metadata: Metadata = {
   title: "MST Blockchain — Enterprise Layer-1 Built for Real-World Scale",
@@ -20,6 +21,7 @@ export default function HomePage() {
       <EcosystemSection />
       <Industries />
       <BuildersSection />
+      <ScrollToTopButton />
     </main>
   );
 }

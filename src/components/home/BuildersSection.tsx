@@ -29,7 +29,7 @@ export function BuildersSection() {
     <section
       ref={sectionRef}
       aria-label="MST Resource Hub"
-      className="relative z-[35] w-full bg-[#000000] py-14 lg:py-16 overflow-x-clip"
+      className="relative z-[35] w-full bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
     >
       {/* Feathered Top Curtain Edge */}
       <div
@@ -41,7 +41,7 @@ export function BuildersSection() {
         }}
       />
       <div className="editorial-container">
-        <div className="relative rounded-[24px] border border-white/15 bg-[#05070B] h-[340px] sm:h-[380px] lg:h-[410px] overflow-visible flex items-center justify-center shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
+        <div className="relative rounded-[20px] sm:rounded-[24px] border border-white/15 bg-[#05070B] min-h-[300px] sm:min-h-[380px] lg:h-[410px] overflow-visible flex items-center justify-center shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
           {/* Subtle Atmospheric Blue Spill Extending Slightly Outside the Box */}
           <div
             aria-hidden="true"
@@ -92,9 +92,9 @@ export function BuildersSection() {
           </div>
 
           {/* Centered Headline (Fast Left-to-Right Fade Sweep) + Brand CTA */}
-          <div className="relative z-20 px-6 sm:px-10 py-10 flex flex-col items-center text-center">
+          <div className="relative z-20 px-5 sm:px-10 py-8 sm:py-10 flex flex-col items-center text-center">
             <h2
-              className="text-[26px] sm:text-[36px] lg:text-[46px] font-black uppercase leading-[1.06] tracking-[-0.025em] max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
+              className="text-[21px] sm:text-[36px] lg:text-[46px] font-black uppercase leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] max-w-4xl drop-shadow-[0_4px_24px_rgba(0,0,0,0.8)]"
               style={{
                 fontFamily:
                   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
@@ -133,7 +133,7 @@ export function BuildersSection() {
             </h2>
 
             <div
-              className={`mt-7 transition-all duration-500 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+              className={`mt-5 sm:mt-7 transition-all duration-500 delay-150 ease-[cubic-bezier(0.22,1,0.36,1)] ${
                 inView
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-3"

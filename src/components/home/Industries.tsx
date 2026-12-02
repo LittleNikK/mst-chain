@@ -165,7 +165,7 @@ export function Industries() {
       />
 
       {/* Sticky Full-Screen Desktop Stage */}
-      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full min-h-screen flex flex-col justify-center py-16 lg:py-8 overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-8 overflow-hidden">
         {/* Inner Top Edge Seamless Black Fade */}
         <div
           aria-hidden="true"
@@ -208,7 +208,7 @@ export function Industries() {
           <div className="flex flex-col items-center text-center">
             <h2
               aria-label="Technology put to work, across industries."
-              className="text-[34px] sm:text-[44px] lg:text-[48px] font-black leading-[1.06] tracking-[-0.025em] max-w-3xl transition-[clip-path,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="text-[26px] sm:text-[44px] lg:text-[48px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] max-w-3xl transition-[clip-path,opacity,transform] duration-500 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 clipPath: inView ? "inset(0 0% 0 0)" : "inset(0 100% 0 0)",
                 opacity: inView ? 1 : 0,
@@ -250,9 +250,9 @@ export function Industries() {
               className="relative w-full rounded-[22px] bg-[#12141A]/55 backdrop-blur-2xl border border-white/20 overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
               style={{ perspective: "1800px" }}
             >
-              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[380px] lg:min-h-[410px]">
+              <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[340px] sm:min-h-[380px] lg:min-h-[410px]">
                 {/* Left Glass Notebook Page: Editorial Content + < > Page Controls */}
-                <div className="relative p-8 sm:p-10 lg:p-12 flex flex-col justify-between gap-8 border-b lg:border-b-0 lg:border-r border-white/15 bg-white/[0.03] backdrop-blur-xl">
+                <div className="relative p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 sm:gap-8 border-b lg:border-b-0 lg:border-r border-white/15 bg-white/[0.03] backdrop-blur-xl">
                   {/* Spine Shadow */}
                   <div
                     aria-hidden="true"
@@ -273,16 +273,16 @@ export function Industries() {
                       {INDUSTRY_ROWS[activeIndex].label}
                     </span>
 
-                    <h3 className="text-[24px] sm:text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#ffffff]">
+                    <h3 className="text-[21px] sm:text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#ffffff]">
                       {INDUSTRY_ROWS[activeIndex].headline}
                     </h3>
 
-                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#C6CCCD] pt-2">
+                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#C6CCCD] pt-1 sm:pt-2">
                       {INDUSTRY_ROWS[activeIndex].description}
                     </p>
                   </div>
 
-                  <div className="flex items-center justify-between gap-4 pt-5 border-t border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-white/10">
                     <BrandButton
                       href={INDUSTRY_ROWS[activeIndex].href}
                       tone="light"
@@ -314,7 +314,7 @@ export function Industries() {
 
                 {/* Right Glass Notebook Page: 3D Folding Pages Around Center Spine */}
                 <div
-                  className="relative min-h-[300px] lg:min-h-[450px] bg-[#0B0C10]/60 overflow-hidden"
+                  className="relative min-h-[220px] sm:min-h-[300px] lg:min-h-[450px] bg-[#0B0C10]/60 overflow-hidden"
                   style={{ transformStyle: "preserve-3d" }}
                 >
                   {INDUSTRY_ROWS.map((row, idx) => {
@@ -354,7 +354,7 @@ export function Industries() {
                               "linear-gradient(90deg, rgba(0,0,0,0.55) 0%, transparent 100%)",
                           }}
                         />
-                        <div className="absolute bottom-6 left-6 right-6 flex items-center justify-between">
+                        <div className="absolute bottom-4 left-4 right-4 sm:bottom-6 sm:left-6 sm:right-6 flex items-center justify-between">
                           <span className="rounded-full bg-black/55 backdrop-blur-md border border-white/15 px-3 py-1 text-[11px] font-medium tracking-[0.02em] text-[#ffffff]">
                             {row.label}
                           </span>
@@ -385,7 +385,7 @@ export function Industries() {
         {/* Bottom Seamless Fade Into Pure Black */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 z-10"
+          className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-0 h-24 z-10"
           style={{
             background:
               "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",

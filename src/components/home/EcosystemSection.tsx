@@ -128,13 +128,13 @@ export function EcosystemSection() {
       />
 
       {/* Sticky Full-Screen Expansion Stage */}
-      <div className="lg:sticky lg:top-0 lg:h-screen w-full flex items-center justify-center py-16 lg:py-0 overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:h-screen w-full flex items-center justify-center py-12 sm:py-16 lg:py-0 overflow-hidden">
         {/* Expanding Gradient Container (Natural auto-height on mobile/tablet -> Full Viewport on desktop) */}
         <div
-          className={`relative flex flex-col items-center justify-center gap-8 lg:gap-10 overflow-hidden px-5 sm:px-6 py-10 lg:py-12 will-change-[width,height,border-radius] ${
+          className={`relative flex flex-col items-center justify-center gap-6 sm:gap-8 lg:gap-10 overflow-hidden px-4 sm:px-6 py-8 sm:py-10 lg:py-12 will-change-[width,height,border-radius] ${
             isDesktop
               ? ""
-              : "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] rounded-[24px] border border-white/15"
+              : "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] rounded-[20px] sm:rounded-[24px] border border-white/15"
           }`}
           style={{
             ...(isDesktop
@@ -160,10 +160,10 @@ export function EcosystemSection() {
 
           {/* Centered Section Header — Always Clear Above Card Stage */}
           <div className="relative z-20 shrink-0 text-center max-w-2xl mx-auto">
-            <p className="text-[12px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
+            <p className="text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
               Ecosystem products
             </p>
-            <h2 className="mt-2 text-[26px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.12] tracking-[-0.025em] text-[#ffffff]">
+            <h2 className="mt-2 text-[24px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.12] tracking-[-0.025em] text-[#ffffff]">
               Everything you need, already built
             </h2>
           </div>
@@ -242,10 +242,12 @@ export function EcosystemSection() {
 
           {/* Mobile / Tablet Fallback: Clean Responsive Grid With Top Images */}
           <div className="relative z-10 grid lg:hidden grid-cols-1 sm:grid-cols-2 gap-4 w-full">
-            {ECOSYSTEM_PRODUCTS.map((product) => (
+            {ECOSYSTEM_PRODUCTS.map((product, idx) => (
               <div
                 key={product.name}
-                className="rounded-[16px] bg-[#ffffff] text-[#131314] overflow-hidden flex flex-col justify-between shadow-lg"
+                className={`rounded-[16px] bg-[#ffffff] text-[#131314] overflow-hidden flex flex-col justify-between shadow-lg ${
+                  idx === ECOSYSTEM_PRODUCTS.length - 1 ? "sm:col-span-2" : ""
+                }`}
               >
                 <div className="relative h-[120px] w-full overflow-hidden bg-[#131417]">
                   <img
@@ -258,7 +260,7 @@ export function EcosystemSection() {
                   </span>
                 </div>
 
-                <div className="p-5 flex flex-col justify-between gap-4 flex-1">
+                <div className="p-4 sm:p-5 flex flex-col justify-between gap-4 flex-1">
                   <div className="flex flex-col gap-1.5">
                     <h3 className="text-[18px] font-bold text-[#131314]">
                       {product.name}
@@ -284,7 +286,7 @@ export function EcosystemSection() {
         {/* Bottom Seamless Fade Into Pure Black */}
         <div
           aria-hidden="true"
-          className="pointer-events-none absolute inset-x-0 bottom-0 h-24 z-10"
+          className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-0 h-24 z-10"
           style={{
             background:
               "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",

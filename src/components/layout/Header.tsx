@@ -372,28 +372,39 @@ export function Header() {
           hidden && !mobileOpen ? "pointer-events-none" : "pointer-events-auto"
         } ${
           scrolled
-            ? "max-w-5xl mt-4 px-5 sm:px-7 rounded-full bg-[#0C0E12]/90 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
-            : "w-full px-6 lg:px-12 mt-0 rounded-none bg-[#050608]/95 backdrop-blur-md border-b border-white/10"
+            ? "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] lg:w-full max-w-5xl mt-3 sm:mt-4 px-4 sm:px-7 rounded-full bg-[#0C0E12]/90 backdrop-blur-xl border border-white/20 shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
+            : "w-full px-4 sm:px-6 lg:px-12 mt-0 rounded-none bg-[#050608]/95 backdrop-blur-md border-b border-white/10"
         }`}
       >
         <div
-          className={`flex items-center justify-between transition-all duration-300 ${
-            scrolled ? "h-16" : "h-[72px]"
+          className={`flex items-center justify-between gap-4 lg:gap-12 transition-all duration-300 ${
+            scrolled ? "h-14 sm:h-16" : "h-[68px] sm:h-[72px]"
           }`}
         >
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center focus-visible:outline-2 focus-visible:outline-[#e22b35]"
+            className="flex items-center gap-3.5 sm:gap-4 shrink-0 lg:mr-4 focus-visible:outline-2 focus-visible:outline-[#e22b35]"
             aria-label="MST Blockchain Home"
           >
             <img
-              src="/images/assets/mst_logo.png"
-              alt="MST Blockchain"
+              src="/images/assets/mst_icon.png"
+              alt="MST Chain"
               className={`w-auto object-contain brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(226,43,53,0.35)] transition-all duration-300 ${
-                scrolled ? "h-10 sm:h-11" : "h-12 sm:h-[52px]"
+                scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
               }`}
             />
+            <span
+              className={`font-black uppercase tracking-[0.08em] text-[#ffffff] whitespace-nowrap transition-all duration-300 ${
+                scrolled ? "text-[15px] sm:text-[16px]" : "text-[17px] sm:text-[18px]"
+              }`}
+              style={{
+                fontFamily:
+                  'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
+              }}
+            >
+              MST CHAIN
+            </span>
           </Link>
 
           {/* Center: Quiet, Crisp Editorial Nav Links (Uppercase, no chevrons/icons) */}
