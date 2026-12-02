@@ -5,6 +5,8 @@ import { UseCaseSection } from "@/components/home/UseCaseSection";
 import { Industries } from "@/components/home/Industries";
 import { BuildersSection } from "@/components/home/BuildersSection";
 import { EcosystemSection } from "@/components/home/EcosystemSection";
+import { ReadyToBuildSection } from "@/components/home/ReadyToBuildSection";
+import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ScrollToTopButton } from "@/components/home/ScrollToTopButton";
 
 export const metadata: Metadata = {
@@ -21,6 +23,8 @@ export default function HomePage() {
       <EcosystemSection />
       <Industries />
       <BuildersSection />
+      <ReadyToBuildSection />
+      <NewsletterSection />
       <ScrollToTopButton />
     </main>
   );
