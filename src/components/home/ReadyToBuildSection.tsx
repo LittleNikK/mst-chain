@@ -182,12 +182,28 @@ export function ReadyToBuildSection() {
     <section
       ref={sectionRef}
       aria-label="Ready to build on MST Chain"
-      className="relative z-[35] w-full bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
+      className="relative z-[35] w-full bg-[#EFEFEE] dark:bg-[#000000] pt-6 pb-10 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16 overflow-x-clip"
     >
-      {/* Subtle Architectural Micro-Dots Backdrop */}
+      {/* Subtle Ambient Crimson Halo Behind Card in Light Mode */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute inset-0 bg-micro-dots opacity-35"
+        className="pointer-events-none dark:hidden absolute inset-0"
+        style={{
+          background:
+            "radial-gradient(ellipse 72% 70% at 50% 50%, rgba(226, 43, 53, 0.09) 0%, rgba(15, 23, 42, 0.03) 45%, transparent 78%)",
+        }}
+      />
+
+      {/* Architectural Micro-Dots Backdrop With Radial Gradient Mask */}
+      <div
+        aria-hidden="true"
+        className="pointer-events-none absolute inset-0 bg-micro-dots opacity-85 dark:opacity-35"
+        style={{
+          maskImage:
+            "radial-gradient(ellipse 82% 88% at 50% 50%, black 42%, transparent 100%)",
+          WebkitMaskImage:
+            "radial-gradient(ellipse 82% 88% at 50% 50%, black 42%, transparent 100%)",
+        }}
       />
 
       <div className="editorial-container relative z-10">

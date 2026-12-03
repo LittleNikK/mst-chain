@@ -18,7 +18,7 @@ export const metadata: Metadata = {
 
 export default function HomePage() {
   return (
-    <main className="flex-1 bg-[#000000] text-[#F5F5F5] overflow-x-clip">
+    <main className="flex-1 bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5] overflow-x-clip">
       <HeroSection />
       <UseCaseSection />
       <EcosystemSection />

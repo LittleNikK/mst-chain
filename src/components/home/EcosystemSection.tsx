@@ -2,6 +2,7 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import { BrandButton } from "@/components/ui/Button";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const ECOSYSTEM_PRODUCTS = [
   {
@@ -47,6 +48,8 @@ const ECOSYSTEM_PRODUCTS = [
 ];
 
 export function EcosystemSection() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
   const [progress, setProgress] = useState(0);
   const [isDesktop, setIsDesktop] = useState(false);
@@ -115,15 +118,16 @@ export function EcosystemSection() {
     <section
       ref={sectionRef}
       aria-label="Ecosystem Products"
-      className="relative z-[25] w-full bg-[#000000] lg:h-[165vh]"
+      className="relative z-[25] w-full bg-[#FFFFFF] dark:bg-[#000000] lg:h-[165vh]"
     >
       {/* Feathered Top Curtain Edge */}
       <div
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute inset-x-0 -top-24 h-24 z-10"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+          background: isLight
+            ? "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%)"
+            : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
         }}
       />
 
@@ -134,7 +138,7 @@ export function EcosystemSection() {
           className={`relative flex flex-col items-center justify-center gap-6 sm:gap-8 lg:gap-10 overflow-hidden px-4 sm:px-6 py-8 sm:py-10 lg:py-12 will-change-[width,height,border-radius] ${
             isDesktop
               ? ""
-              : "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] rounded-[20px] sm:rounded-[24px] border border-white/15"
+              : "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] rounded-[20px] sm:rounded-[24px] border border-[#131314]/12 dark:border-white/15"
           }`}
           style={{
             ...(isDesktop
@@ -145,11 +149,14 @@ export function EcosystemSection() {
                   minHeight: "640px",
                   height: expandT > 0.97 ? "100%" : `${84 + expandT * 16}vh`,
                   borderRadius: `${Math.round(28 * (1 - expandT))}px`,
-                  border: `1px solid rgba(255, 255, 255, ${0.14 * (1 - expandT)})`,
+                  border: isLight
+                    ? `1px solid rgba(19, 19, 20, ${0.1 * (1 - expandT)})`
+                    : `1px solid rgba(255, 255, 255, ${0.14 * (1 - expandT)})`,
                 }
               : {}),
-            background:
-              "radial-gradient(ellipse 78% 68% at 50% 92%, rgba(226, 43, 53, 0.44) 0%, rgba(126, 14, 22, 0.28) 42%, #0A0B0E 88%, #000000 100%)",
+            background: isLight
+              ? "radial-gradient(ellipse 78% 68% at 50% 92%, rgba(226, 43, 53, 0.14) 0%, rgba(226, 43, 53, 0.05) 45%, #F8FAFC 88%, #FFFFFF 100%)"
+              : "radial-gradient(ellipse 78% 68% at 50% 92%, rgba(226, 43, 53, 0.44) 0%, rgba(126, 14, 22, 0.28) 42%, #0A0B0E 88%, #000000 100%)",
           }}
         >
           {/* Subtle Micro-Dot Overlay */}
@@ -163,7 +170,7 @@ export function EcosystemSection() {
             <p className="text-[11px] sm:text-[13px] font-semibold uppercase tracking-[0.14em] text-[#e22b35]">
               Ecosystem products
             </p>
-            <h2 className="mt-2 text-[24px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.12] tracking-[-0.025em] text-[#ffffff]">
+            <h2 className="mt-2 text-[24px] sm:text-[36px] lg:text-[42px] font-bold leading-[1.12] tracking-[-0.025em] text-[#131314] dark:text-[#ffffff]">
               Everything you need, already built
             </h2>
           </div>
@@ -283,13 +290,14 @@ export function EcosystemSection() {
             ))}
           </div>
         </div>
-        {/* Bottom Seamless Fade Into Pure Black */}
+        {/* Bottom Seamless Fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-0 h-24 z-10"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+            background: isLight
+              ? "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%)"
+              : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
           }}
         />
       </div>

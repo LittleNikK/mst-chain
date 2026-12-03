@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
+import { ThemeProvider } from "@/components/theme/ThemeProvider";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -33,13 +34,19 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang="en" className={`${geistSans.variable} ${jakarta.variable}`}>
-      <body className="min-h-screen bg-[#000000] text-[#F5F5F5] antialiased">
-        <div className="min-h-screen flex flex-col">
-          <Header />
-          <div className="flex-1 flex flex-col">{children}</div>
-          <Footer />
-        </div>
+    <html
+      lang="en"
+      data-theme="light"
+      className={`${geistSans.variable} ${jakarta.variable}`}
+    >
+      <body className="min-h-screen bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5] antialiased transition-colors duration-200">
+        <ThemeProvider>
+          <div className="min-h-screen flex flex-col">
+            <Header />
+            <div className="flex-1 flex flex-col">{children}</div>
+            <Footer />
+          </div>
+        </ThemeProvider>
       </body>
     </html>
   );

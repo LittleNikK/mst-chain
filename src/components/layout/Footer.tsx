@@ -79,12 +79,14 @@ function ScrambleFooterLink({
       <span
         aria-hidden="true"
         className={`inline-block w-4 h-3 border-l border-b rounded-bl-[2px] -translate-y-[2px] transition-colors duration-300 ${
-          isHovered ? "border-[#e22b35]" : "border-white/20"
+          isHovered ? "border-[#e22b35]" : "border-[#131314]/20 dark:border-white/20"
         }`}
       />
       <span
         className={`transition-colors duration-300 ${
-          isHovered ? "text-[#ffffff]" : "text-[#8E94A0]"
+          isHovered
+            ? "text-[#131314] dark:text-[#ffffff]"
+            : "text-[#4B5563] dark:text-[#8E94A0]"
         }`}
       >
         {displayText}
@@ -97,7 +99,7 @@ const FOOTER_COLUMNS = [
   {
     heading: "Use Cases",
     links: [
-      { label: "Payments", href: "/enterprise" },
+      { label: "Payments", href: "/use-cases/payments" },
       { label: "Tokenization", href: "/enterprise" },
       { label: "Digital Identity", href: "/enterprise" },
       { label: "Supply Chain", href: "/enterprise" },
@@ -134,7 +136,7 @@ const FOOTER_COLUMNS = [
       { label: "About MST", href: "/about" },
       { label: "Blog", href: "/news" },
       { label: "Press", href: "/news" },
-      { label: "Contact", href: "/enterprise#contact" },
+      { label: "Contact", href: "/contact" },
     ],
   },
 ];
@@ -147,13 +149,13 @@ const LEGAL_LINKS = [
 
 export function Footer() {
   return (
-    <footer className="relative z-50 bg-[#000000] pt-10 sm:pt-16 pb-0 overflow-hidden border-t border-white/10">
+    <footer className="relative z-50 bg-[#EFEFEE] dark:bg-[#000000] pt-8 sm:pt-12 pb-0 overflow-hidden border-t border-transparent dark:border-white/10">
       <div className="editorial-container">
         {/* 4 Blueprint Columns with Monospace Slash Headings & └─ Tree Links */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8 lg:pl-10 xl:pl-14">
           {FOOTER_COLUMNS.map((col) => (
             <div key={col.heading} className="flex flex-col gap-5">
-              <h3 className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em] text-[#ffffff]">
+              <h3 className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em] text-[#131314] dark:text-[#ffffff]">
                 {col.heading}/
               </h3>
               <ul className="flex flex-col gap-3">
@@ -169,7 +171,7 @@ export function Footer() {
 
         {/* Social Icon Squares (Sui-Style Row Above Pillars) */}
         <div className="flex flex-wrap items-center justify-center sm:justify-between gap-6 pb-4">
-          <div className="flex items-center gap-2.5">
+          <div className="flex items-center gap-2.5 [&_a]:w-8 [&_a]:h-8 [&_a]:rounded-[4px] [&_a]:border [&_a]:border-[#131314]/12 [&_a]:dark:border-white/15 [&_a]:bg-[#E5E4E2] [&_a]:dark:bg-white/[0.06] [&_a]:text-[#4B5563] [&_a]:dark:text-[#9CA3AF] [&_a]:hover:bg-[#e22b35] [&_a]:hover:border-[#e22b35] [&_a]:hover:text-[#ffffff] [&_a]:flex [&_a]:items-center [&_a]:justify-center [&_a]:transition-colors">
             <a
               href="https://x.com"
               target="_blank"
@@ -242,7 +244,7 @@ export function Footer() {
 
       <div className="editorial-container relative z-10">
         {/* Copyright & Legal Links Bar */}
-        <div className="pt-4 pb-6 lg:pb-2 border-t border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] sm:text-[12.5px] text-[#717784]">
+        <div className="pt-4 pb-6 lg:pb-2 border-t border-[#131314]/12 dark:border-white/10 flex flex-col sm:flex-row items-center justify-between gap-4 font-mono text-[12px] sm:text-[12.5px] text-[#4B5563] dark:text-[#717784]">
           <p className="tracking-[0.02em]">
             © 2026 MST Chain. All rights reserved.
           </p>
@@ -282,7 +284,7 @@ export function Footer() {
             >
               {/* Dotted Vertical Pillar Frame Extending Upward */}
               <div
-                className="w-full border-l border-dotted border-white/25 last:border-r relative overflow-hidden"
+                className="w-full border-l border-dotted border-[#131314]/15 dark:border-white/25 last:border-r relative overflow-hidden"
                 style={{ height: pillar.h }}
               >
                 {/* Crimson Luminous Gradient Rising From Bottom */}

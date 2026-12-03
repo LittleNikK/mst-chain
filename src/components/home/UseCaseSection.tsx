@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 const ITEMS = [
   {
@@ -52,6 +53,8 @@ const ITEMS = [
 ];
 
 export function UseCaseSection() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
   const [activeIndex, setActiveIndex] = useState(0);
   const [curtainOpacity, setCurtainOpacity] = useState(0);
@@ -98,7 +101,7 @@ export function UseCaseSection() {
     <section
       ref={sectionRef}
       aria-label="Built for Enterprise"
-      className="relative z-20 w-full bg-[#000000] lg:h-[320vh]"
+      className="relative z-20 w-full bg-[#F4F3F1] dark:bg-[#000000] lg:h-[320vh]"
     >
       {/* Feathered Top Curtain Edge (opacity 0 at y=0 so Hero marquee stays 100% bright, ramps to 1 on scroll) */}
       <div
@@ -106,8 +109,9 @@ export function UseCaseSection() {
         className="pointer-events-none hidden lg:block absolute inset-x-0 -top-44 h-44 z-10 transition-opacity duration-150"
         style={{
           opacity: curtainOpacity,
-          background:
-            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+          background: isLight
+            ? "linear-gradient(180deg, rgba(244, 243, 241, 0) 0%, #F4F3F1 100%)"
+            : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
         }}
       />
       {/* Top-Left Continuous Glow Receiving from Hero */}
@@ -115,20 +119,22 @@ export function UseCaseSection() {
         aria-hidden="true"
         className="pointer-events-none absolute inset-x-0 top-0 h-[560px]"
         style={{
-          background:
-            "radial-gradient(ellipse 820px 520px at 0% 0%, rgba(226, 43, 53, 0.28) 0%, rgba(120, 16, 28, 0.16) 38%, transparent 75%)",
+          background: isLight
+            ? "radial-gradient(ellipse 820px 520px at 0% 0%, rgba(226, 43, 53, 0.08) 0%, transparent 72%)"
+            : "radial-gradient(ellipse 820px 520px at 0% 0%, rgba(226, 43, 53, 0.28) 0%, rgba(120, 16, 28, 0.16) 38%, transparent 75%)",
         }}
       />
 
       {/* Sticky Full-Screen Stage */}
       <div className="lg:sticky lg:top-0 lg:h-screen w-full flex flex-col justify-center gap-6 lg:gap-8 overflow-hidden py-14 sm:py-16 lg:py-0">
-        {/* Background Layer 1: Deep Dark Charcoal + Lower-Right Brand Red Glow */}
+        {/* Background Layer 1: Clean Light/Dark Stage + Lower-Right Brand Red Glow */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-0"
           style={{
-            background:
-              "radial-gradient(ellipse 68% 72% at 86% 74%, rgba(226, 43, 53, 0.56) 0%, rgba(155, 20, 28, 0.34) 42%, rgba(55, 8, 12, 0.18) 72%, transparent 100%), linear-gradient(180deg, #000000 0%, #0C0506 48%, #080304 85%, #000000 100%)",
+            background: isLight
+              ? "radial-gradient(ellipse 68% 72% at 86% 74%, rgba(226, 43, 53, 0.11) 0%, rgba(226, 43, 53, 0.04) 45%, transparent 78%), linear-gradient(180deg, #F4F3F1 0%, #F7F2F1 50%, #F4F3F1 100%)"
+              : "radial-gradient(ellipse 68% 72% at 86% 74%, rgba(226, 43, 53, 0.56) 0%, rgba(155, 20, 28, 0.34) 42%, rgba(55, 8, 12, 0.18) 72%, transparent 100%), linear-gradient(180deg, #000000 0%, #0C0506 48%, #080304 85%, #000000 100%)",
           }}
         />
 
@@ -172,29 +178,31 @@ export function UseCaseSection() {
 
         {/* Section Title */}
         <div className="relative z-10 editorial-container text-center">
-          <h2 className="text-[24px] sm:text-[32px] lg:text-[38px] font-bold leading-[1.12] tracking-[-0.02em] text-[#ffffff]">
+          <h2 className="text-[24px] sm:text-[32px] lg:text-[38px] font-bold leading-[1.12] tracking-[-0.02em] text-[#131314] dark:text-[#ffffff]">
             Built for the way enterprises{" "}
             <span className="text-[#e22b35]">actually work</span>
           </h2>
         </div>
 
-        {/* Top Seamless Fade From Pure Black */}
+        {/* Top Seamless Fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-32 z-[1]"
           style={{
-            background:
-              "linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%)",
+            background: isLight
+              ? "linear-gradient(180deg, #F4F3F1 0%, rgba(244, 243, 241, 0) 100%)"
+              : "linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%)",
           }}
         />
 
-        {/* Bottom Seamless Fade Into Pure Black */}
+        {/* Bottom Seamless Fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 bottom-0 h-40 z-[1]"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+            background: isLight
+              ? "linear-gradient(180deg, rgba(244, 243, 241, 0) 0%, #F4F3F1 100%)"
+              : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
           }}
         />
 
@@ -202,7 +210,7 @@ export function UseCaseSection() {
           {/* Left: Smoothly Rotating Circular Dial (01 -> 02 -> 03 -> 04) */}
           <div className="hidden lg:flex items-center relative w-[220px] xl:w-[260px] h-[560px] shrink-0">
             <div
-              className="absolute right-8 top-1/2 w-[520px] h-[520px] rounded-full border border-white/15 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
+              className="absolute right-8 top-1/2 w-[520px] h-[520px] rounded-full border border-[#131314]/15 dark:border-white/15 transition-transform duration-700 ease-[cubic-bezier(0.22,1,0.36,1)]"
               style={{
                 transform: `translateY(-50%) rotate(${-activeIndex * dialStepDeg}deg)`,
               }}
@@ -234,8 +242,8 @@ export function UseCaseSection() {
                       <span
                         className={`tracking-tight transition-all duration-500 ${
                           isActive
-                            ? "text-[44px] xl:text-[52px] font-black text-[#ffffff] leading-none"
-                            : "text-[18px] xl:text-[20px] font-light text-[#64748B] hover:text-[#cbd5e1] leading-none"
+                            ? "text-[44px] xl:text-[52px] font-black text-[#131314] dark:text-[#ffffff] leading-none"
+                            : "text-[18px] xl:text-[20px] font-light text-[#64748B] hover:text-[#131314] dark:hover:text-[#cbd5e1] leading-none"
                         }`}
                       >
                         {item.num}
@@ -258,8 +266,8 @@ export function UseCaseSection() {
                   onClick={() => jumpTo(idx)}
                   className={`px-3 py-1 text-[12px] font-mono border rounded-full cursor-pointer transition-colors ${
                     idx === activeIndex
-                      ? "border-[#e22b35] text-[#ffffff] bg-[#e22b35]/20"
-                      : "border-[#374151] text-[#9AA3A6]"
+                      ? "border-[#e22b35] text-[#e22b35] dark:text-[#ffffff] bg-[#e22b35]/10 dark:bg-[#e22b35]/20"
+                      : "border-[#D1D5DB] dark:border-[#374151] text-[#6B7280] dark:text-[#9AA3A6]"
                   }`}
                 >
                   {item.num}
@@ -286,27 +294,27 @@ export function UseCaseSection() {
                           : "opacity-0 translate-y-6 scale-[0.98] pointer-events-none"
                     }`}
                   >
-                    <h2 className="text-[28px] sm:text-[46px] lg:text-[54px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] text-[#ffffff]">
+                    <h2 className="text-[28px] sm:text-[46px] lg:text-[54px] font-black leading-[1.08] sm:leading-[1.06] tracking-[-0.025em] text-[#131314] dark:text-[#ffffff]">
                       <span className="block">{item.headline[0]}</span>
                       <span className="block text-[#e22b35]">
                         {item.headline[1]}
                       </span>
                     </h2>
 
-                    <p className="text-[15px] sm:text-[16px] leading-[1.6] text-[#c6cccd] max-w-[460px]">
+                    <p className="text-[15px] sm:text-[16px] leading-[1.6] text-[#4B5563] dark:text-[#c6cccd] max-w-[460px]">
                       {item.description}
                     </p>
 
-                    <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2 pt-2 border-t border-white/15">
+                    <div className="flex flex-wrap items-center gap-x-3 sm:gap-x-6 gap-y-2 pt-2 border-t border-[#131314]/15 dark:border-white/15">
                       {item.metrics.map((metric, i) => (
                         <React.Fragment key={metric}>
-                          <span className="text-[13.5px] sm:text-[15px] font-bold tracking-tight text-[#ffffff] whitespace-nowrap">
+                          <span className="text-[13.5px] sm:text-[15px] font-bold tracking-tight text-[#131314] dark:text-[#ffffff] whitespace-nowrap">
                             {metric}
                           </span>
                           {i < item.metrics.length - 1 && (
                             <span
                               aria-hidden="true"
-                              className="text-[#64748B] font-light"
+                              className="text-[#9CA3AF] dark:text-[#64748B] font-light"
                             >
                               /
                             </span>
@@ -321,18 +329,18 @@ export function UseCaseSection() {
                           href={item.href}
                           target="_blank"
                           rel="noopener noreferrer"
-                          className="inline-flex items-center gap-2 text-[14px] font-medium text-[#E5E7EB] hover:text-[#ffffff] transition-colors"
+                          className="inline-flex items-center gap-2 text-[14px] font-medium text-[#131314] dark:text-[#E5E7EB] hover:text-[#e22b35] dark:hover:text-[#ffffff] transition-colors"
                         >
                           <span>Learn more</span>
-                          <ArrowRight className="w-4 h-4 text-[#E5E7EB]" />
+                          <ArrowRight className="w-4 h-4 text-[#e22b35] dark:text-[#E5E7EB]" />
                         </a>
                       ) : (
                         <Link
                           href={item.href}
-                          className="inline-flex items-center gap-2 text-[14px] font-medium text-[#E5E7EB] hover:text-[#ffffff] transition-colors"
+                          className="inline-flex items-center gap-2 text-[14px] font-medium text-[#131314] dark:text-[#E5E7EB] hover:text-[#e22b35] dark:hover:text-[#ffffff] transition-colors"
                         >
                           <span>Learn more</span>
-                          <ArrowRight className="w-4 h-4 text-[#E5E7EB]" />
+                          <ArrowRight className="w-4 h-4 text-[#e22b35] dark:text-[#E5E7EB]" />
                         </Link>
                       )}
                     </div>

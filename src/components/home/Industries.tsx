@@ -3,6 +3,7 @@
 import React, { useEffect, useRef, useState } from "react";
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 type IndustryRow = {
   num: string;
@@ -53,6 +54,8 @@ const INDUSTRY_ROWS: IndustryRow[] = [
 ];
 
 export function Industries() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
   const [inView, setInView] = useState(false);
   const [scrollProgress, setScrollProgress] = useState(1);
@@ -152,27 +155,29 @@ export function Industries() {
     <section
       ref={sectionRef}
       aria-label="Technology Across Industries"
-      className="relative z-30 w-full bg-[#000000] lg:h-[175vh]"
+      className="relative z-30 w-full bg-[#FFFFFF] dark:bg-[#000000] lg:h-[175vh]"
     >
       {/* Feathered Top Curtain Edge for Imperceptible Section Transition */}
       <div
         aria-hidden="true"
         className="pointer-events-none hidden lg:block absolute inset-x-0 -top-44 h-44 z-10"
         style={{
-          background:
-            "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+          background: isLight
+            ? "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%)"
+            : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
         }}
       />
 
       {/* Sticky Full-Screen Desktop Stage */}
       <div className="lg:sticky lg:top-0 lg:h-screen relative w-full min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-8 overflow-hidden">
-        {/* Inner Top Edge Seamless Black Fade */}
+        {/* Inner Top Edge Seamless Fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none absolute inset-x-0 top-0 h-28 z-[1]"
           style={{
-            background:
-              "linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%)",
+            background: isLight
+              ? "linear-gradient(180deg, #FFFFFF 0%, rgba(255, 255, 255, 0) 100%)"
+              : "linear-gradient(180deg, #000000 0%, rgba(0, 0, 0, 0) 100%)",
           }}
         />
         {/* Subtle Split Slate + Crimson Ambient Aura */}
@@ -215,16 +220,15 @@ export function Industries() {
                 transform: inView ? "translateX(0)" : "translateX(-16px)",
               }}
             >
-              <span className="text-[#ffffff]">Technology put to work, </span>
+              <span className="text-[#131314] dark:text-[#ffffff]">Technology put to work, </span>
               <span className="text-[#e22b35]">across industries.</span>
             </h2>
 
             <p
-              className={`mt-4 text-[14px] sm:text-[15px] leading-[1.65] text-[#9AA3A6] max-w-3xl transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] ${
-                inView
+              className={`mt-4 text-[14px] sm:text-[15px] leading-[1.65] text-[#4B5563] dark:text-[#9AA3A6] max-w-3xl transition-all duration-500 delay-75 ease-[cubic-bezier(0.22,1,0.36,1)] ${inView
                   ? "opacity-100 translate-y-0"
                   : "opacity-0 translate-y-4 pointer-events-none"
-              }`}
+                }`}
             >
               Blockchain has spent years promising what it could do. MST is
               built for what comes after the promise: payments that settle in
@@ -247,19 +251,20 @@ export function Industries() {
             }}
           >
             <div
-              className="relative w-full rounded-[22px] bg-[#12141A]/55 backdrop-blur-2xl border border-white/20 overflow-hidden shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
+              className="relative w-full rounded-[22px] bg-white/85 dark:bg-[#12141A]/55 backdrop-blur-2xl border border-[#131314]/12 dark:border-white/20 overflow-hidden shadow-[0_24px_70px_rgba(15,23,42,0.12)] dark:shadow-[0_32px_90px_rgba(0,0,0,0.75)]"
               style={{ perspective: "1800px" }}
             >
               <div className="grid grid-cols-1 lg:grid-cols-2 min-h-[340px] sm:min-h-[380px] lg:min-h-[410px]">
                 {/* Left Glass Notebook Page: Editorial Content + < > Page Controls */}
-                <div className="relative p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 sm:gap-8 border-b lg:border-b-0 lg:border-r border-white/15 bg-white/[0.03] backdrop-blur-xl">
+                <div className="relative p-5 sm:p-10 lg:p-12 flex flex-col justify-between gap-6 sm:gap-8 border-b lg:border-b-0 lg:border-r border-[#131314]/10 dark:border-white/15 bg-[#F8FAFC]/80 dark:bg-white/[0.03] backdrop-blur-xl">
                   {/* Spine Shadow */}
                   <div
                     aria-hidden="true"
                     className="hidden lg:block pointer-events-none absolute inset-y-0 right-0 w-10"
                     style={{
-                      background:
-                        "linear-gradient(270deg, rgba(0,0,0,0.45) 0%, transparent 100%)",
+                      background: isLight
+                        ? "linear-gradient(270deg, rgba(15,23,42,0.06) 0%, transparent 100%)"
+                        : "linear-gradient(270deg, rgba(0,0,0,0.45) 0%, transparent 100%)",
                     }}
                   />
 
@@ -268,21 +273,21 @@ export function Industries() {
                     className="flex flex-col gap-4"
                     style={{ animation: "fade-emerge 380ms ease-out both" }}
                   >
-                    <span className="inline-flex items-center gap-2 w-fit rounded-full border border-white/12 bg-white/[0.04] px-3 py-1 text-[12px] font-medium tracking-[0.01em] text-white/85">
+                    <span className="inline-flex items-center gap-2 w-fit rounded-full border border-[#131314]/12 dark:border-white/12 bg-white dark:bg-white/[0.04] px-3 py-1 text-[12px] font-medium tracking-[0.01em] text-[#131314] dark:text-white/85">
                       <span className="w-1.5 h-1.5 rounded-full bg-[#e22b35]" />
                       {INDUSTRY_ROWS[activeIndex].label}
                     </span>
 
-                    <h3 className="text-[21px] sm:text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#ffffff]">
+                    <h3 className="text-[21px] sm:text-[32px] font-bold leading-[1.15] tracking-[-0.02em] text-[#131314] dark:text-[#ffffff]">
                       {INDUSTRY_ROWS[activeIndex].headline}
                     </h3>
 
-                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#C6CCCD] pt-1 sm:pt-2">
+                    <p className="text-[13.5px] sm:text-[14.5px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD] pt-1 sm:pt-2">
                       {INDUSTRY_ROWS[activeIndex].description}
                     </p>
                   </div>
 
-                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-white/10">
+                  <div className="flex flex-wrap items-center justify-between gap-3 sm:gap-4 pt-4 sm:pt-5 border-t border-[#131314]/10 dark:border-white/10">
                     <BrandButton
                       href={INDUSTRY_ROWS[activeIndex].href}
                       tone="light"
@@ -296,7 +301,7 @@ export function Industries() {
                         type="button"
                         onClick={handlePrev}
                         aria-label="Previous industry page"
-                        className="w-9 h-9 rounded-[9px] border border-white/15 bg-white/[0.06] hover:border-[#e22b35] hover:bg-[#e22b35] text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-9 h-9 rounded-[9px] border border-[#131314]/15 dark:border-white/15 bg-white dark:bg-white/[0.06] hover:border-[#e22b35] hover:bg-[#e22b35] hover:text-[#ffffff] text-[#131314] dark:text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronLeft className="w-4 h-4" />
                       </button>
@@ -304,7 +309,7 @@ export function Industries() {
                         type="button"
                         onClick={handleNext}
                         aria-label="Next industry page"
-                        className="w-9 h-9 rounded-[9px] border border-white/15 bg-white/[0.06] hover:border-[#e22b35] hover:bg-[#e22b35] text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
+                        className="w-9 h-9 rounded-[9px] border border-[#131314]/15 dark:border-white/15 bg-white dark:bg-white/[0.06] hover:border-[#e22b35] hover:bg-[#e22b35] hover:text-[#ffffff] text-[#131314] dark:text-[#ffffff] flex items-center justify-center transition-colors cursor-pointer"
                       >
                         <ChevronRight className="w-4 h-4" />
                       </button>
@@ -365,11 +370,10 @@ export function Industries() {
                             {INDUSTRY_ROWS.map((dotRow, dotIdx) => (
                               <span
                                 key={dotRow.num}
-                                className={`h-1 rounded-full transition-all duration-300 ${
-                                  dotIdx === activeIndex
+                                className={`h-1 rounded-full transition-all duration-300 ${dotIdx === activeIndex
                                     ? "w-6 bg-white"
                                     : "w-2 bg-white/30"
-                                }`}
+                                  }`}
                               />
                             ))}
                           </div>
@@ -382,13 +386,14 @@ export function Industries() {
             </div>
           </div>
         </div>
-        {/* Bottom Seamless Fade Into Pure Black */}
+        {/* Bottom Seamless Fade */}
         <div
           aria-hidden="true"
           className="pointer-events-none hidden lg:block absolute inset-x-0 bottom-0 h-24 z-10"
           style={{
-            background:
-              "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
+            background: isLight
+              ? "linear-gradient(180deg, rgba(255, 255, 255, 0) 0%, #FFFFFF 100%)"
+              : "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
           }}
         />
       </div>

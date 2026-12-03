@@ -29,19 +29,19 @@ export function BuildersSection() {
     <section
       ref={sectionRef}
       aria-label="MST Resource Hub"
-      className="relative z-[35] w-full bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
+      className="relative z-[35] w-full bg-[#FFFFFF] dark:bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
     >
       {/* Feathered Top Curtain Edge */}
       <div
         aria-hidden="true"
-        className="pointer-events-none hidden lg:block absolute inset-x-0 -top-24 h-24 z-10"
+        className="pointer-events-none hidden dark:lg:block absolute inset-x-0 -top-24 h-24 z-10"
         style={{
           background:
             "linear-gradient(180deg, rgba(0, 0, 0, 0) 0%, #000000 100%)",
         }}
       />
       <div className="editorial-container">
-        <div className="relative rounded-[20px] sm:rounded-[24px] border border-white/15 bg-[#05070B] min-h-[300px] sm:min-h-[380px] lg:h-[410px] overflow-visible flex items-center justify-center shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
+        <div className="relative rounded-[20px] sm:rounded-[24px] border border-[#131314]/10 dark:border-white/15 bg-[#05070B] min-h-[300px] sm:min-h-[380px] lg:h-[410px] overflow-visible flex items-center justify-center shadow-[0_24px_70px_rgba(15,23,42,0.18)] dark:shadow-[0_28px_80px_rgba(0,0,0,0.85)]">
           {/* Subtle Atmospheric Blue Spill Extending Slightly Outside the Box */}
           <div
             aria-hidden="true"

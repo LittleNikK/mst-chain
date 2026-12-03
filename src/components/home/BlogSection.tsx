@@ -6,7 +6,12 @@ import {
   ArrowLeft,
   ArrowRight,
   ArrowUpRight,
+  Newspaper,
+  Cpu,
+  Smartphone,
+  ShieldCheck,
 } from "lucide-react";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface BlogPost {
   id: number;
@@ -84,6 +89,8 @@ const BLOGS: BlogPost[] = [
 ];
 
 export function BlogSection() {
+  const { theme } = useTheme();
+  const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
   const viewportRef = useRef<HTMLDivElement>(null);
   const trackRef = useRef<HTMLDivElement>(null);
@@ -195,7 +202,7 @@ export function BlogSection() {
     <section
       ref={sectionRef}
       aria-label="Blog & Community"
-      className="relative w-full overflow-x-clip bg-[#08090c] text-white"
+      className="relative w-full overflow-x-clip bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white"
       style={{
         minHeight: scrollRunway > 0 ? `calc(100vh + ${scrollRunway}px)` : undefined,
       }}
@@ -206,8 +213,9 @@ export function BlogSection() {
           aria-hidden="true"
           className="pointer-events-none absolute inset-0 z-0"
           style={{
-            background:
-              "repeating-linear-gradient(to bottom, transparent 0px, transparent 78px, rgba(255,255,255,0.045) 79px, transparent 80px)",
+            background: isLight
+              ? "repeating-linear-gradient(to bottom, transparent 0px, transparent 78px, rgba(15,23,42,0.06) 79px, transparent 80px)"
+              : "repeating-linear-gradient(to bottom, transparent 0px, transparent 78px, rgba(255,255,255,0.045) 79px, transparent 80px)",
           }}
         />
 
@@ -224,7 +232,7 @@ export function BlogSection() {
               cy="180"
               r={r}
               fill="none"
-              stroke="rgba(255,255,255,0.28)"
+              stroke={isLight ? "rgba(15,23,42,0.16)" : "rgba(255,255,255,0.28)"}
               strokeWidth="1.4"
               strokeLinecap="round"
               strokeDasharray="1.5 9"
@@ -236,7 +244,7 @@ export function BlogSection() {
         <div className="relative z-10 mx-auto w-full max-w-[1440px]">
           {/* Top Header Row */}
           <div className="flex flex-wrap items-center justify-between gap-5">
-            <h2 className="m-0 text-[clamp(34px,4.5vw,68px)] font-black uppercase leading-none tracking-[-0.02em] text-white">
+            <h2 className="m-0 text-[clamp(26px,3.6vw,52px)] font-black uppercase leading-none tracking-[-0.02em] text-[#131314] dark:text-white">
               BLOG &amp; <span className="text-[#e22b35]">COMMUNITY</span>
             </h2>
 
@@ -247,7 +255,7 @@ export function BlogSection() {
                   activeIndex < BLOGS.length - 1 ? BLOGS.length - 1 : 0
                 )
               }
-              className="inline-flex cursor-pointer items-center gap-4 rounded-[12px] bg-white pl-5 pr-1.5 py-1.5 text-[14px] font-medium text-[#111] transition-opacity hover:opacity-90"
+              className="inline-flex cursor-pointer items-center gap-4 rounded-[12px] border border-[#E5E7EB] dark:border-transparent bg-white pl-5 pr-1.5 py-1.5 text-[14px] font-medium text-[#131314] dark:text-[#111] shadow-[0_2px_10px_rgba(15,23,42,0.06)] dark:shadow-none transition-opacity hover:opacity-90"
             >
               <span>View All</span>
               <span className="grid h-[38px] w-[38px] place-items-center rounded-[9px] bg-[#e52b3c] text-white">
@@ -262,7 +270,7 @@ export function BlogSection() {
               type="button"
               aria-label="Previous blog card"
               onClick={() => scrollToIndex(activeIndex - 1)}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#2d3039] bg-[#13151b] text-[#9ea2ac] transition-colors hover:border-[#555b69] hover:text-white"
+              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#E5E7EB] dark:border-[#2d3039] bg-white dark:bg-[#13151b] text-[#4B5563] dark:text-[#9ea2ac] transition-colors hover:border-[#131314]/30 dark:hover:border-[#555b69] hover:text-[#131314] dark:hover:text-white"
             >
               <ArrowLeft className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -271,7 +279,7 @@ export function BlogSection() {
               type="button"
               aria-label="Next blog card"
               onClick={() => scrollToIndex(activeIndex + 1)}
-              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#2d3039] bg-[#13151b] text-white transition-colors hover:border-[#555b69]"
+              className="grid h-10 w-10 cursor-pointer place-items-center rounded-[10px] border border-[#E5E7EB] dark:border-[#2d3039] bg-white dark:bg-[#13151b] text-[#131314] dark:text-white transition-colors hover:border-[#131314]/30 dark:hover:border-[#555b69]"
             >
               <ArrowRight className="h-4 w-4" aria-hidden="true" />
             </button>
@@ -281,7 +289,7 @@ export function BlogSection() {
           <div className="flex flex-col gap-6 lg:flex-row lg:items-start lg:gap-8">
             {/* Left Description Column */}
             <div className="shrink-0 lg:w-[240px] xl:w-[260px]">
-              <p className="m-0 text-[13.5px] leading-[1.7] text-[#a3a5ad]">
+              <p className="m-0 text-[13.5px] leading-[1.7] text-[#4B5563] dark:text-[#a3a5ad]">
                 News, Technical Deep-Dives,
                 <br />
                 Grants, And Community Updates
@@ -299,6 +307,14 @@ export function BlogSection() {
                 >
                   {BLOGS.map((blog, index) => {
                     const isFocused = activeIndex === index;
+                    const CategoryIcon =
+                      blog.category === "News"
+                        ? Newspaper
+                        : blog.category === "Engineering Blog"
+                          ? Cpu
+                          : blog.category === "Product Blog"
+                            ? Smartphone
+                            : ShieldCheck;
 
                     return (
                       <article
@@ -306,8 +322,10 @@ export function BlogSection() {
                         className="blog-card w-[250px] shrink-0 sm:w-[265px]"
                       >
                         <div
-                          className={`group relative flex min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 ${
-                            isFocused ? "border-[#464b59]" : "border-[#2c303a]"
+                          className={`group relative flex min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none ${
+                            isFocused
+                              ? "border-[#D1D5DB] dark:border-[#464b59]"
+                              : "border-[#EFEFEF] dark:border-[#2c303a]"
                           }`}
                         >
                           {/* Crimson bottom glow on hover */}
@@ -330,6 +348,11 @@ export function BlogSection() {
                               className="object-cover transition-transform duration-500 group-hover:scale-105"
                             />
 
+                            {/* Top-Left Category Icon Badge */}
+                            <div className="absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-[8px] bg-[#131314]/85 backdrop-blur-md border border-white/10 text-white flex items-center justify-center">
+                              <CategoryIcon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
+                            </div>
+
                             {/* Bottom gradient + Title */}
                             <div
                               className="absolute inset-x-0 bottom-0 px-3.5 pb-3 pt-12"
@@ -346,10 +369,10 @@ export function BlogSection() {
 
                           {/* Divider + Category & Description */}
                           <div className="relative z-10 mt-auto pt-8 pb-2">
-                            <div className="mb-3 h-[1px] w-5 bg-[#5e6470] transition-colors duration-300 group-hover:bg-white/45" />
+                            <div className="mb-3 h-[1px] w-5 bg-[#131314] dark:bg-[#5e6470] transition-colors duration-300 group-hover:bg-white/45" />
 
-                            <p className="m-0 text-[12.5px] leading-[1.58] text-[#9ea2ac] transition-colors duration-300 group-hover:text-white/90">
-                              <span className="font-medium text-[#d8dae0] transition-colors duration-300 group-hover:text-white">
+                            <p className="m-0 text-[12.5px] leading-[1.58] text-[#4B5563] dark:text-[#9ea2ac] transition-colors duration-300 group-hover:text-white/90">
+                              <span className="font-medium text-[#131314] dark:text-[#d8dae0] transition-colors duration-300 group-hover:text-white">
                                 {blog.category}
                               </span>
                               {" · "}
@@ -374,7 +397,7 @@ export function BlogSection() {
                     className={`h-[3px] cursor-pointer border-0 transition-all duration-300 ${
                       activeIndex === index
                         ? "w-11 bg-[#e52b3c]"
-                        : "w-5 bg-[#383b45] hover:bg-[#555b69]"
+                        : "w-5 bg-[#D1D5DB] dark:bg-[#383b45] hover:bg-[#9CA3AF] dark:hover:bg-[#555b69]"
                     }`}
                   />
                 ))}

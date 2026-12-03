@@ -4,6 +4,7 @@ import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
+import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface PartnerLogo {
   name: string;
@@ -223,17 +224,19 @@ function TelemetryCell({
 }) {
   return (
     <div className={`flex flex-col justify-center px-4 py-2.5 sm:px-5 lg:px-6 ${className}`}>
-      <span className="text-[10px] font-medium tracking-[0.04em] text-white/45">
+      <span className="text-[10px] font-medium tracking-[0.04em] text-[#6B7280] dark:text-white/45">
         {label}
       </span>
       <div className="mt-0.5 flex items-baseline gap-1.5 tabular-nums">
-        <span className="text-[16px] sm:text-[20px] font-medium tracking-[-0.02em] text-white">
+        <span className="text-[16px] sm:text-[20px] font-medium tracking-[-0.02em] text-[#131314] dark:text-white">
           {value}
         </span>
         {unit && (
           <span
             className={`text-[11px] font-mono ${
-              unitTone === "accent" ? "text-[#e22b35]" : "text-white/45"
+              unitTone === "accent"
+                ? "text-[#e22b35]"
+                : "text-[#6B7280] dark:text-white/45"
             }`}
           >
             {unit}
@@ -265,9 +268,9 @@ function PartnerMarquee() {
               <img
                 src={logo.src}
                 alt={logo.name}
-                className="h-5 w-5 object-contain brightness-0 invert drop-shadow-[0_0_8px_rgba(255,255,255,0.28)]"
+                className="h-5 w-5 object-contain brightness-0 dark:invert drop-shadow-[0_0_8px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.28)]"
               />
-              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#FFFFFF]">
+              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#131314] dark:text-[#FFFFFF]">
                 {logo.label}
               </span>
             </div>
@@ -302,15 +305,15 @@ function LatestUpdateDrawer() {
       aria-label="Latest Ecosystem Update"
       className="pointer-events-auto group/update fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex items-center"
     >
-      <div className="relative flex flex-col items-center justify-between py-4 px-2.5 h-[196px] rounded-l-[14px] bg-[#141518]/95 backdrop-blur-md border border-r-0 border-white/15 border-l-[3px] border-l-[#e22b35] shadow-[0_12px_36px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-300 group-hover/update:translate-x-1">
+      <div className="relative flex flex-col items-center justify-between py-4 px-2.5 h-[196px] rounded-l-[14px] bg-white/95 dark:bg-[#141518]/95 backdrop-blur-md border border-r-0 border-[#131314]/15 dark:border-white/15 border-l-[3px] border-l-[#e22b35] shadow-[0_12px_36px_rgba(15,23,42,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-300 group-hover/update:translate-x-1">
         <span className="h-2.5 w-2.5 rounded-full bg-[#e22b35] shadow-[0_0_10px_rgba(226,43,53,0.9)]" />
         <span
-          className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#D4D4D8] whitespace-nowrap"
+          className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#374151] dark:text-[#D4D4D8] whitespace-nowrap"
           style={{ writingMode: "vertical-rl", transform: "rotate(180deg)" }}
         >
           LATEST FROM MST
         </span>
-        <span className="w-6 h-6 rounded-full bg-[#27272A] text-[10px] font-bold text-[#ffffff] flex items-center justify-center">
+        <span className="w-6 h-6 rounded-full bg-[#F3F4F6] dark:bg-[#27272A] text-[10px] font-bold text-[#131314] dark:text-[#ffffff] flex items-center justify-center">
           01
         </span>
       </div>
@@ -318,9 +321,9 @@ function LatestUpdateDrawer() {
       <div className="w-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/update:w-[290px]">
         <Link
           href="/news"
-          className="block w-[290px] overflow-hidden rounded-l-[14px] bg-[#141518]/95 backdrop-blur-xl border border-r-0 border-white/15 text-left shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
+          className="block w-[290px] overflow-hidden rounded-l-[14px] bg-white/95 dark:bg-[#141518]/95 backdrop-blur-xl border border-r-0 border-[#131314]/15 dark:border-white/15 text-left shadow-[0_20px_50px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
         >
-          <div className="h-[116px] w-full overflow-hidden bg-[#1D1F24]">
+          <div className="h-[116px] w-full overflow-hidden bg-[#F3F4F6] dark:bg-[#1D1F24]">
             <img
               src="/images/section-enterprise.jpg"
               alt="Enterprise RWA & Payments on MST"
@@ -329,16 +332,16 @@ function LatestUpdateDrawer() {
           </div>
 
           <div className="p-4">
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#9CA3AF]">
+            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280] dark:text-[#9CA3AF]">
               <span className="h-1.5 w-1.5 rounded-full bg-[#e22b35]" />
               <span>Dec 2026</span>
             </div>
 
-            <h3 className="mt-2 text-[15px] font-bold leading-[1.3] tracking-[-0.01em] text-[#ffffff]">
+            <h3 className="mt-2 text-[15px] font-bold leading-[1.3] tracking-[-0.01em] text-[#131314] dark:text-[#ffffff]">
               Enterprise RWA &amp; Payments on MST
             </h3>
 
-            <p className="mt-1.5 text-[12px] leading-[1.5] text-[#9CA3AF]">
+            <p className="mt-1.5 text-[12px] leading-[1.5] text-[#4B5563] dark:text-[#9CA3AF]">
               Institutional asset settlement at 4,000+ TPS with deterministic
               PoSA finality.
             </p>
@@ -350,6 +353,7 @@ function LatestUpdateDrawer() {
 }
 
 export function HeroSection() {
+  const { theme } = useTheme();
   const sectionRef = useRef<HTMLElement>(null);
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const boxRef = useRef<HTMLSpanElement>(null);
@@ -457,6 +461,10 @@ export function HeroSection() {
       const friction = 0.84;
       const t = time * 0.0014;
 
+      const isLightMode = document.documentElement.dataset.theme === "light";
+      const centerX = canvas.clientWidth * 0.5;
+      const centerY = canvas.clientHeight * 0.44;
+
       for (let i = 0; i < particles.length; i++) {
         const p = particles[i];
         const targetX = p.homeX + Math.sin(t + p.homeY * 0.012) * 1.3;
@@ -480,8 +488,17 @@ export function HeroSection() {
         p.x += p.vx;
         p.y += p.vy;
 
-        ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${p.alpha})`;
-        ctx.fillRect(p.x, p.y, p.size, p.size);
+        if (isLightMode) {
+          const lum = 0.299 * p.r + 0.587 * p.g + 0.114 * p.b;
+          const distCenter = Math.hypot(p.x - centerX, p.y - centerY);
+          const centerFade = distCenter < 240 ? 0.35 + (distCenter / 240) * 0.65 : 1;
+          const shade = Math.max(105, Math.min(185, Math.round(165 - (lum / 255) * 58 + (1 - centerFade) * 35)));
+          const alpha = Math.min(0.62, p.alpha * 0.65) * centerFade;
+          ctx.fillStyle = `rgba(${shade},${shade + 4},${shade + 9},${alpha.toFixed(2)})`;
+        } else {
+          ctx.fillStyle = `rgba(${p.r},${p.g},${p.b},${p.alpha})`;
+        }
+        ctx.fillRect(Math.round(p.x), Math.round(p.y), p.size, p.size);
       }
 
       animId = requestAnimationFrame(render);
@@ -620,7 +637,7 @@ export function HeroSection() {
   return (
     <section
       ref={sectionRef}
-      className="relative lg:sticky lg:top-0 z-0 w-full min-h-[640px] sm:min-h-[700px] lg:min-h-screen bg-[#000000] overflow-hidden flex flex-col"
+      className="relative lg:sticky lg:top-0 z-0 w-full min-h-[680px] sm:min-h-[720px] lg:min-h-screen bg-[#B8BCC4] dark:bg-[#000000] overflow-hidden flex flex-col"
     >
       <div
         ref={backdropRef}
@@ -630,13 +647,15 @@ export function HeroSection() {
         <img
           src="/images/assets/hero_bg.jpg"
           alt=""
-          className="w-full h-full object-cover object-center opacity-35 brightness-[0.75]"
+          className="w-full h-full object-cover object-center opacity-10 dark:opacity-35 grayscale contrast-110 brightness-125 dark:grayscale-0 dark:contrast-100 dark:brightness-[0.75]"
         />
         <div
           className="absolute inset-0"
           style={{
             background:
-              "linear-gradient(180deg, rgba(10, 14, 20, 0.42) 0%, rgba(7, 9, 13, 0.3) 50%, rgba(0, 0, 0, 0.85) 100%)",
+              theme === "light"
+                ? "linear-gradient(180deg, rgba(155, 161, 171, 0.42) 0%, rgba(196, 201, 210, 0.30) 50%, rgba(235, 238, 242, 0.90) 100%)"
+                : "linear-gradient(180deg, rgba(10, 14, 20, 0.42) 0%, rgba(7, 9, 13, 0.3) 50%, rgba(0, 0, 0, 0.85) 100%)",
           }}
         />
       </div>
@@ -644,7 +663,7 @@ export function HeroSection() {
       <canvas
         ref={canvasRef}
         aria-hidden="true"
-        className="absolute inset-0 pointer-events-none"
+        className="absolute inset-0 pointer-events-none opacity-100"
       />
 
       <div
@@ -652,20 +671,22 @@ export function HeroSection() {
         className="pointer-events-none absolute inset-0"
         style={{
           background:
-            "radial-gradient(ellipse 760px 440px at 50% 48%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.85) 100%)",
+            theme === "light"
+              ? "radial-gradient(circle 220px at 50% 42%, rgba(255, 255, 255, 0.55) 0%, rgba(255, 255, 255, 0) 100%), radial-gradient(ellipse 760px 440px at 50% 48%, rgba(226, 229, 234, 0.72) 0%, rgba(164, 170, 180, 0.34) 60%, transparent 100%), linear-gradient(180deg, rgba(226, 229, 234, 0) 60%, rgba(236, 238, 241, 0.92) 100%)"
+              : "radial-gradient(ellipse 760px 440px at 50% 48%, rgba(0, 0, 0, 0.72) 0%, rgba(0, 0, 0, 0.25) 60%, transparent 100%), linear-gradient(180deg, rgba(0, 0, 0, 0) 60%, rgba(0, 0, 0, 0.85) 100%)",
         }}
       />
 
       <div
         ref={contentRef}
-        className="relative z-10 flex-1 w-full pt-24 sm:pt-28 pb-5 flex flex-col items-center justify-between gap-6 pointer-events-none will-change-transform"
+        className="relative z-10 flex-1 w-full pt-32 sm:pt-32 lg:pt-28 pb-5 flex flex-col items-center justify-between gap-6 pointer-events-none will-change-transform"
       >
         <div aria-hidden="true" className="hidden lg:block h-2" />
 
         <div className="editorial-container w-full flex flex-col items-center text-center">
           <div className="w-full max-w-[780px] flex flex-col items-center text-center">
             <h1
-              className="text-[clamp(2.15rem,9.2vw,3.5rem)] sm:text-[clamp(3rem,6.8vw,96px)] font-black uppercase leading-[0.96] tracking-[-0.03em] text-[#ffffff] flex flex-col items-center"
+              className="text-[clamp(2.15rem,9.2vw,3.5rem)] sm:text-[clamp(3rem,6.8vw,96px)] font-black uppercase leading-[0.96] tracking-[-0.03em] text-[#131314] dark:text-[#ffffff] flex flex-col items-center"
               style={{
                 fontFamily:
                   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
@@ -683,14 +704,14 @@ export function HeroSection() {
                   className="pointer-events-none absolute -top-6 -left-6"
                 />
 
-                <span className="relative z-10 text-[#ffffff] text-[clamp(1.05rem,4.5vw,1.65rem)] sm:text-[clamp(1.4rem,3.1vw,44px)] font-extrabold uppercase tracking-[0.02em] leading-[1.08] sm:leading-[1.05] sm:whitespace-nowrap">
+                <span className="relative z-10 text-[#131314] dark:text-[#ffffff] text-[clamp(1.05rem,4.5vw,1.65rem)] sm:text-[clamp(1.4rem,3.1vw,44px)] font-extrabold uppercase tracking-[0.02em] leading-[1.08] sm:leading-[1.05] sm:whitespace-nowrap">
                   THAT SCALES WITH YOU
                 </span>
               </span>
             </h1>
 
-            <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-white/10 max-w-[580px] mx-auto">
-              <p className="text-[14px] sm:text-[16px] font-normal leading-[1.6] sm:leading-[1.65] text-[#E5E7EB]">
+            <div className="mt-6 sm:mt-8 pt-4 sm:pt-5 border-t border-[#131314]/10 dark:border-white/10 max-w-[580px] mx-auto">
+              <p className="text-[14px] sm:text-[16px] font-normal leading-[1.6] sm:leading-[1.65] text-[#4B5563] dark:text-[#E5E7EB]">
                 MST is the enterprise-ready blockchain for payments,
                 tokenization, identity, and real-world systems. EVM-compatible,
                 fast, and affordable at any volume.
@@ -721,44 +742,44 @@ export function HeroSection() {
         <div className="pointer-events-auto w-full flex flex-col gap-3">
           <div
             aria-label="Live MST Chain network stats"
-            className="group/stats relative w-full border-y border-white/12 bg-gradient-to-b from-white/[0.035] to-transparent backdrop-blur-[2px] transition-colors duration-300 hover:border-white/25 hover:from-white/[0.055]"
+            className="group/stats relative w-full border-y border-[#131314]/20 dark:border-white/12 bg-gradient-to-b from-[#6B7280]/20 via-[#9CA3AF]/15 to-[#E5E7EB]/20 dark:from-white/[0.035] dark:via-transparent dark:to-transparent backdrop-blur-md dark:backdrop-blur-[2px] transition-colors duration-300 hover:border-[#131314]/35 dark:hover:border-white/25"
           >
-            <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr_auto] items-stretch divide-y lg:divide-y-0 lg:divide-x divide-white/10">
+            <div className="grid grid-cols-1 lg:grid-cols-[240px_1fr_auto] items-stretch divide-y lg:divide-y-0 lg:divide-x divide-[#131314]/10 dark:divide-white/10">
               <div className="flex items-center justify-between lg:justify-start gap-3 px-4 py-2.5 sm:px-6 sm:py-3 lg:px-10">
                 <div className="flex items-center gap-2.5">
                   <span className="relative flex h-2 w-2 shrink-0">
                     <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-[#22c55e] opacity-75" />
                     <span className="relative inline-flex rounded-full h-2 w-2 bg-[#22c55e]" />
                   </span>
-                  <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-white">
+                  <span className="text-[11px] font-semibold tracking-[0.08em] uppercase text-[#131314] dark:text-white">
                     LIVE NETWORK STATS
                   </span>
                 </div>
 
-                <span className="lg:hidden inline-flex items-center gap-1.5 rounded-full border border-white/15 bg-white/[0.04] px-3 py-1 text-[10px] font-medium tracking-[0.02em] text-white/85">
+                <span className="lg:hidden inline-flex items-center gap-1.5 rounded-full border border-[#131314]/20 dark:border-white/15 bg-[#131314]/10 dark:bg-white/[0.04] px-3 py-1 text-[10px] font-medium tracking-[0.02em] text-[#131314] dark:text-white/85">
                   <span>mstscan.com</span>
                   <ArrowUpRight className="w-3 h-3" />
                 </span>
               </div>
 
-              <div className="grid grid-cols-2 sm:grid-cols-4 border-white/10 sm:divide-x sm:divide-white/10">
+              <div className="grid grid-cols-2 sm:grid-cols-4 border-[#131314]/10 dark:border-white/10 sm:divide-x sm:divide-[#131314]/10 sm:dark:divide-white/10">
                 <TelemetryCell
                   label="Throughput"
                   value={liveTps.toLocaleString("en-US")}
                   unit="TPS"
-                  className="border-r border-b sm:border-r-0 sm:border-b-0 border-white/10"
+                  className="border-r border-b sm:border-r-0 sm:border-b-0 border-[#131314]/10 dark:border-white/10"
                 />
                 <TelemetryCell
                   label="Latest Block"
                   value={`#${liveBlock.toLocaleString("en-US")}`}
-                  className="border-b sm:border-b-0 border-white/10"
+                  className="border-b sm:border-b-0 border-[#131314]/10 dark:border-white/10"
                 />
                 <TelemetryCell
                   label="Block Finality"
                   value="3.0s"
                   unit="PoSA"
                   unitTone="accent"
-                  className="border-r sm:border-r-0 border-white/10"
+                  className="border-r sm:border-r-0 border-[#131314]/10 dark:border-white/10"
                 />
                 <TelemetryCell
                   label="Avg Tx Fee"
@@ -768,7 +789,7 @@ export function HeroSection() {
               </div>
 
               <div className="hidden lg:flex items-center justify-end px-6 py-2.5 lg:px-10">
-                <span className="inline-flex items-center gap-2 rounded-full border border-white/15 bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.02em] text-white/85 transition-all duration-200 group-hover/stats:border-[#e22b35] group-hover/stats:bg-[#e22b35] group-hover/stats:text-white">
+                <span className="inline-flex items-center gap-2 rounded-full border border-[#131314]/20 dark:border-white/15 bg-[#131314]/10 dark:bg-white/[0.04] px-3.5 py-1.5 text-[11px] font-medium tracking-[0.02em] text-[#131314] dark:text-white/85 transition-all duration-200 group-hover/stats:border-[#e22b35] group-hover/stats:bg-[#e22b35] group-hover/stats:text-white">
                   <span>mstscan.com</span>
                   <ArrowUpRight className="w-3.5 h-3.5 transition-transform duration-200 group-hover/stats:translate-x-0.5 group-hover/stats:-translate-y-0.5" />
                 </span>
