@@ -65,17 +65,17 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Payments",
             description: "Fast finality settlement at low cost",
-            href: "/use-cases/payments",
+            href: "/Payments",
           },
           {
             label: "Tokenization",
             description: "Real estate & real-world asset issuance",
-            href: "/",
+            href: "/tokenization",
           },
           {
             label: "Digital Identity",
             description: "Sub-2s QR on-chain certificate verification",
-            href: "/",
+            href: "/digital-identity",
           },
           {
             label: "Supply Chain",
@@ -97,7 +97,7 @@ const NAV_SECTIONS: NavSection[] = [
       tag: "Build",
       title: "Deploy with EVM tooling, WASMify, and SARAL.",
       image: "/images/section-developers.jpg",
-      href: "/#architecture",
+      href: "/digital-identity",
     },
     columns: [
       {
@@ -106,7 +106,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Developer Hub",
             description: "RPC endpoints, tooling, and quickstarts",
-            href: "/#architecture",
+            href: "/digital-identity#architecture-layers",
           },
           {
             label: "Validators",
@@ -116,7 +116,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Documentation",
             description: "Architecture specs & deployment guides",
-            href: "/#architecture",
+            href: "/digital-identity#architecture-layers",
           },
         ],
       },
@@ -126,7 +126,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Mainnet",
             description: "Live PoSA production network",
-            href: "/#architecture",
+            href: "/digital-identity#upgrade-history",
           },
         ],
       },
@@ -136,17 +136,17 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "SARAL Protocol",
             description: "Streamlined enterprise deployment workflow",
-            href: "/#architecture",
+            href: "/digital-identity#protocol-stack",
           },
           {
             label: "WASMify",
             description: "WebAssembly runtime alongside EVM",
-            href: "/#architecture",
+            href: "/digital-identity#protocol-stack",
           },
           {
             label: "FortunX",
             description: "Non-custodial atomic swap settlement",
-            href: "/",
+            href: "/digital-identity#protocol-stack",
           },
         ],
       },
@@ -267,6 +267,7 @@ export function Header() {
   const [mobileExpanded, setMobileExpanded] = useState<string | null>("Solution");
   const headerRef = useRef<HTMLDivElement>(null);
   const closeTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
+  const hoverOpenedAtRef = useRef<number>(0);
   const lastScrollYRef = useRef(0);
 
   const sectionHasActiveRoute = (section: NavSection) => {
@@ -281,7 +282,15 @@ export function Header() {
       return pathname.startsWith("/developers") || pathname.startsWith("/validators");
     }
     if (section.label === "Solution") {
-      return pathname.startsWith("/enterprise");
+      return (
+        pathname.startsWith("/enterprise") ||
+        pathname === "/Payments" ||
+        pathname === "/payments" ||
+        pathname === "/tokenization" ||
+        pathname === "/Tokenization" ||
+        pathname === "/digital-identity" ||
+        pathname === "/Digital-Identity"
+      );
     }
     return false;
   };
@@ -299,10 +308,13 @@ export function Header() {
     };
   }, []);
 
-  const handleOpenMenu = (label: string) => {
+  const handleOpenMenu = (label: string, fromHover = false) => {
     if (closeTimerRef.current) {
       clearTimeout(closeTimerRef.current);
       closeTimerRef.current = null;
+    }
+    if (fromHover && openMenu !== label) {
+      hoverOpenedAtRef.current = Date.now();
     }
     setLastMenu(label);
     setOpenMenu(label);
@@ -359,233 +371,236 @@ export function Header() {
 
   return (
     <>
-    <header
-      ref={headerRef}
-      className={`fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 ease-out ${
-        hidden && !mobileOpen
+      <header
+        ref={headerRef}
+        className={`fixed top-0 inset-x-0 z-50 pointer-events-none transition-all duration-300 ease-out ${hidden && !mobileOpen
           ? "-translate-y-full opacity-0"
           : "translate-y-0 opacity-100"
-      }`}
-      onMouseLeave={handleScheduleClose}
-    >
-      {/* Top Bar: Dark solid bar at top -> Floating Pill Frosted Glass Container on scroll */}
-      <div
-        className={`transition-all duration-300 ease-out mx-auto ${
-          hidden && !mobileOpen ? "pointer-events-none" : "pointer-events-auto"
-        } ${
-          scrolled
-            ? "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] lg:w-full max-w-5xl mt-3 sm:mt-4 px-4 sm:px-7 rounded-full bg-[#F4F6F9]/90 dark:bg-[#0C0E12]/90 backdrop-blur-xl border border-[#131314]/12 dark:border-white/20 shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
-            : "w-full px-4 sm:px-6 lg:px-12 mt-0 rounded-none bg-[#EEF0F4]/85 dark:bg-[#050608]/95 backdrop-blur-md border-b border-[#131314]/10 dark:border-white/10"
-        }`}
+          }`}
+        onMouseLeave={handleScheduleClose}
       >
+        {/* Top Bar: Light/Dark bar at top -> Floating Pill Frosted Glass Container on scroll */}
         <div
-          className={`flex items-center justify-between gap-4 lg:gap-12 transition-all duration-300 ${
-            scrolled ? "h-14 sm:h-16" : "h-[68px] sm:h-[72px]"
+          className={`transition-all duration-300 ease-out mx-auto ${
+            hidden && !mobileOpen ? "pointer-events-none" : "pointer-events-auto"
+          } ${
+            scrolled
+              ? "w-[calc(100%-24px)] sm:w-[calc(100%-48px)] lg:w-full max-w-5xl mt-3 sm:mt-4 px-4 sm:px-7 rounded-full bg-[#F4F6F9]/90 dark:bg-[#0C0E12]/90 backdrop-blur-xl border border-[#131314]/12 dark:border-white/20 shadow-[0_8px_32px_rgba(15,23,42,0.12)] dark:shadow-[0_8px_32px_rgba(0,0,0,0.55)]"
+              : "w-full px-4 sm:px-6 lg:px-12 mt-0 rounded-none bg-[#EEF0F4]/85 dark:bg-[#050608]/95 backdrop-blur-md border-b border-[#131314]/10 dark:border-white/10"
           }`}
         >
-          {/* Brand Logo */}
-          <Link
-            href="/"
-            className="flex items-center gap-3.5 sm:gap-4 shrink-0 lg:mr-4 focus-visible:outline-2 focus-visible:outline-[#e22b35]"
-            aria-label="MST Blockchain Home"
-          >
-            <img
-              src="/images/assets/mst_icon.png"
-              alt="MST Chain"
-              className={`w-auto object-contain brightness-110 dark:brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(226,43,53,0.28)] dark:drop-shadow-[0_0_10px_rgba(226,43,53,0.35)] transition-all duration-300 ${
-                scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
-              }`}
-            />
-            <span
-              className={`font-black uppercase tracking-[0.08em] text-[#131314] dark:text-[#ffffff] whitespace-nowrap transition-all duration-300 ${
-                scrolled ? "text-[15px] sm:text-[16px]" : "text-[17px] sm:text-[18px]"
-              }`}
-              style={{
-                fontFamily:
-                  'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
-              }}
-            >
-              MST CHAIN
-            </span>
-          </Link>
-
-          {/* Center: Quiet, Crisp Editorial Nav Links (Uppercase, no chevrons/icons) */}
-          <nav className="hidden lg:flex items-center gap-9" aria-label="Main">
-            {NAV_SECTIONS.map((section) => {
-              const isActive = openMenu === section.label;
-              const hasActive = openMenu !== null;
-              const isRouteActive = sectionHasActiveRoute(section);
-
-              return (
-                <button
-                  key={section.label}
-                  type="button"
-                  onMouseEnter={() => handleOpenMenu(section.label)}
-                  onClick={() =>
-                    isActive ? setOpenMenu(null) : handleOpenMenu(section.label)
-                  }
-                  className={`py-2 text-[12px] leading-[18px] tracking-[0.08em] uppercase font-semibold transition-all duration-150 cursor-pointer ${
-                    isActive
-                      ? "text-[#131314] dark:text-[#ffffff] font-bold scale-105"
-                      : hasActive
-                        ? "text-[#6B7280] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                        : isRouteActive
-                          ? "text-[#131314] dark:text-[#ffffff] font-bold"
-                          : "text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff] hover:font-bold hover:scale-105"
-                  }`}
-                  aria-expanded={isActive}
-                >
-                  {section.label}
-                </button>
-              );
-            })}
-          </nav>
-
-          {/* Right: Theme Toggle + Brand CTA */}
-          <div className="hidden lg:flex items-center gap-3">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
-              }
-              title={
-                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
-              }
-              className="w-10 h-10 rounded-[10px] border border-[#131314]/18 dark:border-white/20 bg-[#131314]/8 dark:bg-[#18191C] text-[#131314] dark:text-[#ffffff] hover:border-[#e22b35] hover:text-[#e22b35] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35]"
-            >
-              {theme === "light" ? (
-                <Moon className="w-4 h-4" />
-              ) : (
-                <Sun className="w-4 h-4" />
-              )}
-            </button>
-
-            <BrandButton
-              href="/#architecture"
-              tone={theme === "light" ? "dark" : "light"}
-              size="compact"
-            >
-              Start Building
-            </BrandButton>
-          </div>
-
-          {/* Mobile Controls: Theme Toggle + Menu Trigger */}
-          <div className="flex lg:hidden items-center gap-2">
-            <button
-              type="button"
-              onClick={toggleTheme}
-              aria-label={
-                theme === "light" ? "Switch to dark mode" : "Switch to light mode"
-              }
-              className="p-2 text-[#131314] dark:text-[#ffffff] border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#131314] rounded-[4px] cursor-pointer"
-            >
-              {theme === "light" ? (
-                <Moon className="w-4 h-4" />
-              ) : (
-                <Sun className="w-4 h-4" />
-              )}
-            </button>
-            <button
-              type="button"
-              onClick={() => setMobileOpen(!mobileOpen)}
-              className="p-2 text-[#131314] dark:text-[#ffffff] border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#131314] rounded-[4px]"
-              aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
-            >
-              {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
-            </button>
-          </div>
-        </div>
-      </div>
-
-      {/* Frosted Glass Mega-Menu Panel — Smooth Open/Close & Seamless Tab Switching */}
-      <div
-        className={`hidden lg:block mx-auto max-w-5xl pt-2 px-4 transition-all duration-250 ease-out origin-top ${
-          isMenuOpen
-            ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
-            : "pointer-events-none opacity-0 -translate-y-2 scale-[0.98]"
-        }`}
-        onMouseEnter={() => handleOpenMenu(activeSection.label)}
-        onMouseLeave={handleScheduleClose}
-        aria-hidden={!isMenuOpen}
-      >
-        <div className="bg-[#F4F6F9]/95 dark:bg-[#1E252B]/65 backdrop-blur-xl border border-[#131314]/12 dark:border-white/25 rounded-[16px] shadow-[0_16px_48px_rgba(15,23,42,0.14)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.45)] overflow-hidden">
           <div
-            key={activeSection.label}
-            className="grid grid-cols-12"
-            style={{ animation: "fade-emerge 220ms ease-out both" }}
+            className={`flex items-center justify-between gap-4 lg:gap-12 transition-all duration-300 ${
+              scrolled ? "h-14 sm:h-16" : "h-[68px] sm:h-[72px]"
+            }`}
           >
-            {/* Left-Hand Real Photo Column */}
+            {/* Brand Logo */}
             <Link
-              href={activeSection.featured.href}
-              onClick={() => setOpenMenu(null)}
-              className="group col-span-4 relative min-h-[300px] border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6"
+              href="/"
+              className="flex items-center gap-3.5 sm:gap-4 shrink-0 lg:mr-4 focus-visible:outline-2 focus-visible:outline-[#e22b35]"
+              aria-label="MST Blockchain Home"
             >
               <img
-                src={activeSection.featured.image}
-                alt={activeSection.featured.tag}
-                className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                src="/images/assets/mst_icon.png"
+                alt="MST Chain"
+                className={`w-auto object-contain brightness-110 dark:brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(226,43,53,0.28)] dark:drop-shadow-[0_0_10px_rgba(226,43,53,0.35)] transition-all duration-300 ${
+                  scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
+                }`}
               />
-              <div
-                aria-hidden="true"
-                className="absolute inset-0 bg-gradient-to-t from-[#131314]/90 via-[#131314]/50 to-[#131314]/20"
-              />
-              <div className="relative z-10 flex flex-col gap-2">
-                <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#e22b35]">
-                  {activeSection.featured.tag}
-                </span>
-                <p className="text-[16px] font-bold leading-snug text-[#ffffff]">
-                  {activeSection.featured.title}
-                </p>
-                <span className="mt-1 text-[12px] font-medium text-[#c6cccd] group-hover:text-[#ffffff] inline-flex items-center gap-1 transition-colors">
-                  Explore <ArrowUpRight className="w-3.5 h-3.5 text-[#e22b35]" />
-                </span>
-              </div>
+              <span
+                className={`font-black uppercase tracking-[0.08em] text-[#131314] dark:text-[#ffffff] whitespace-nowrap transition-all duration-300 ${
+                  scrolled ? "text-[15px] sm:text-[16px]" : "text-[17px] sm:text-[18px]"
+                }`}
+                style={{
+                  fontFamily:
+                    'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
+                }}
+              >
+                MST CHAIN
+              </span>
             </Link>
 
-            {/* Right-Hand Hairline-Divided Navigation Columns */}
-            <div
-              className={`col-span-8 grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
-                activeSection.columns.length === 3
-                  ? "grid-cols-3"
-                  : "grid-cols-2"
-              }`}
-            >
-              {activeSection.columns.map((col) => (
-                <div key={col.heading} className="p-7 flex flex-col gap-5">
-                  <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#6B7280] dark:text-[#c6cccd]">
-                    {col.heading}
-                  </span>
+            {/* Center: Quiet, Crisp Editorial Nav Links (Uppercase, no chevrons/icons) */}
+            <nav className="hidden lg:flex items-center gap-9" aria-label="Main">
+              {NAV_SECTIONS.map((section) => {
+                const isActive = openMenu === section.label;
+                const hasActive = openMenu !== null;
+                const isRouteActive = sectionHasActiveRoute(section);
 
-                  <ul className="flex flex-col gap-3.5">
-                    {col.items.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpenMenu(null)}
-                          className="group block"
-                        >
-                          <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
-                            {item.label}
-                          </div>
-                          <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
-                            {item.description}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
-                  </ul>
-                </div>
-              ))}
+                return (
+                  <button
+                    key={section.label}
+                    type="button"
+                    onMouseEnter={() => handleOpenMenu(section.label, true)}
+                    onClick={() => {
+                      if (isActive && Date.now() - hoverOpenedAtRef.current > 350) {
+                        setOpenMenu(null);
+                      } else {
+                        handleOpenMenu(section.label);
+                      }
+                    }}
+                    className={`py-2 text-[12px] leading-[18px] tracking-[0.08em] uppercase font-semibold transition-all duration-150 cursor-pointer ${
+                      isActive
+                        ? "text-[#131314] dark:text-[#ffffff] font-bold scale-105"
+                        : hasActive
+                          ? "text-[#6B7280] dark:text-[#9AA3A6] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                          : isRouteActive
+                            ? "text-[#131314] dark:text-[#ffffff] font-bold"
+                            : "text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff] hover:font-bold hover:scale-105"
+                    }`}
+                    aria-expanded={isActive}
+                  >
+                    {section.label}
+                  </button>
+                );
+              })}
+            </nav>
+
+            {/* Right: Theme Toggle + Brand CTA */}
+            <div className="hidden lg:flex items-center gap-3">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+                }
+                title={
+                  theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+                }
+                className="w-10 h-10 rounded-[10px] border border-[#131314]/18 dark:border-white/20 bg-[#131314]/8 dark:bg-[#18191C] text-[#131314] dark:text-[#ffffff] hover:border-[#e22b35] hover:text-[#e22b35] flex items-center justify-center transition-colors cursor-pointer focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35]"
+              >
+                {theme === "light" ? (
+                  <Moon className="w-4 h-4" />
+                ) : (
+                  <Sun className="w-4 h-4" />
+                )}
+              </button>
+
+              <BrandButton
+                href="/digital-identity"
+                tone={theme === "light" ? "dark" : "light"}
+                size="compact"
+              >
+                Start Building
+              </BrandButton>
+            </div>
+
+            {/* Mobile Controls: Theme Toggle + Menu Trigger */}
+            <div className="flex lg:hidden items-center gap-2">
+              <button
+                type="button"
+                onClick={toggleTheme}
+                aria-label={
+                  theme === "light" ? "Switch to dark mode" : "Switch to light mode"
+                }
+                className="p-2 text-[#131314] dark:text-[#ffffff] border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#131314] rounded-[4px] cursor-pointer"
+              >
+                {theme === "light" ? (
+                  <Moon className="w-4 h-4" />
+                ) : (
+                  <Sun className="w-4 h-4" />
+                )}
+              </button>
+              <button
+                type="button"
+                onClick={() => setMobileOpen(!mobileOpen)}
+                className="p-2 text-[#131314] dark:text-[#ffffff] border border-[#E5E7EB] dark:border-[#374151] bg-white dark:bg-[#131314] rounded-[4px]"
+                aria-label={mobileOpen ? "Close navigation menu" : "Open navigation menu"}
+              >
+                {mobileOpen ? <X className="w-5 h-5" /> : <Menu className="w-5 h-5" />}
+              </button>
             </div>
           </div>
         </div>
-      </div>
-    </header>
 
-    {/* Mobile & Tablet Full-Screen Drawer (rendered outside <header> transform context) */}
-    {mobileOpen && (
-      <div className="pointer-events-auto lg:hidden fixed inset-x-0 top-[68px] sm:top-[72px] bottom-0 bg-white/98 dark:bg-[#08090C]/98 backdrop-blur-xl border-t border-[#E5E7EB] dark:border-white/10 z-50 px-6 py-6 overflow-y-auto flex flex-col justify-between gap-8">
+        {/* Frosted Glass Mega-Menu Panel — Smooth Open/Close & Seamless Tab Switching */}
+        <div
+          className={`hidden lg:block mx-auto max-w-5xl pt-2 px-4 transition-all duration-250 ease-out origin-top ${
+            isMenuOpen
+              ? "pointer-events-auto opacity-100 translate-y-0 scale-100"
+              : "pointer-events-none opacity-0 -translate-y-2 scale-[0.98]"
+          }`}
+          onMouseEnter={() => handleOpenMenu(activeSection.label)}
+          onMouseLeave={handleScheduleClose}
+          aria-hidden={!isMenuOpen}
+        >
+          <div className="bg-[#F4F6F9]/95 dark:bg-[#1E252B]/65 backdrop-blur-xl border border-[#131314]/12 dark:border-white/25 rounded-[16px] shadow-[0_16px_48px_rgba(15,23,42,0.14)] dark:shadow-[0_16px_48px_rgba(0,0,0,0.45)] overflow-hidden">
+            <div
+              key={activeSection.label}
+              className="grid grid-cols-12"
+              style={{ animation: "fade-emerge 220ms ease-out both" }}
+            >
+              {/* Left-Hand Real Photo Column */}
+              <Link
+                href={activeSection.featured.href}
+                onClick={() => setOpenMenu(null)}
+                className="group col-span-4 relative min-h-[300px] border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6"
+              >
+                <img
+                  src={activeSection.featured.image}
+                  alt={activeSection.featured.tag}
+                  className="absolute inset-0 w-full h-full object-cover transition-transform duration-500 group-hover:scale-105"
+                />
+                <div
+                  aria-hidden="true"
+                  className="absolute inset-0 bg-gradient-to-t from-[#131314]/90 via-[#131314]/50 to-[#131314]/20"
+                />
+                <div className="relative z-10 flex flex-col gap-2">
+                  <span className="text-[11px] font-semibold uppercase tracking-[0.08em] text-[#e22b35]">
+                    {activeSection.featured.tag}
+                  </span>
+                  <p className="text-[16px] font-bold leading-snug text-[#ffffff]">
+                    {activeSection.featured.title}
+                  </p>
+                  <span className="mt-1 text-[12px] font-medium text-[#c6cccd] group-hover:text-[#ffffff] inline-flex items-center gap-1 transition-colors">
+                    Explore <ArrowUpRight className="w-3.5 h-3.5 text-[#e22b35]" />
+                  </span>
+                </div>
+              </Link>
+
+              {/* Right-Hand Hairline-Divided Navigation Columns */}
+              <div
+                className={`col-span-8 grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
+                  activeSection.columns.length === 3
+                    ? "grid-cols-3"
+                    : "grid-cols-2"
+                }`}
+              >
+                {activeSection.columns.map((col) => (
+                  <div key={col.heading} className="p-7 flex flex-col gap-5">
+                    <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#6B7280] dark:text-[#c6cccd]">
+                      {col.heading}
+                    </span>
+
+                    <ul className="flex flex-col gap-3.5">
+                      {col.items.map((item) => (
+                        <li key={item.label}>
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="group block"
+                          >
+                            <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
+                              {item.label}
+                            </div>
+                            <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
+                              {item.description}
+                            </p>
+                          </Link>
+                        </li>
+                      ))}
+                    </ul>
+                  </div>
+                ))}
+              </div>
+            </div>
+          </div>
+        </div>
+      </header>
+
+      {/* Mobile & Tablet Full-Screen Drawer (rendered outside <header> transform context) */}
+      {mobileOpen && (
+        <div className="pointer-events-auto lg:hidden fixed inset-x-0 top-[68px] sm:top-[72px] bottom-0 bg-white/98 dark:bg-[#08090C]/98 backdrop-blur-xl border-t border-[#E5E7EB] dark:border-white/10 z-50 px-6 py-6 overflow-y-auto flex flex-col justify-between gap-8">
           <nav className="flex flex-col gap-3" aria-label="Mobile">
             {NAV_SECTIONS.map((section) => {
               const expanded = mobileExpanded === section.label;
@@ -635,7 +650,7 @@ export function Header() {
           </nav>
 
           <BrandButton
-            href="/#architecture"
+            href="/digital-identity"
             tone={theme === "light" ? "dark" : "light"}
             size="default"
             onClick={() => setMobileOpen(false)}

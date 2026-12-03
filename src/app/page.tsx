@@ -9,6 +9,7 @@ import { BlogSection } from "@/components/home/BlogSection";
 import { ReadyToBuildSection } from "@/components/home/ReadyToBuildSection";
 import { NewsletterSection } from "@/components/home/NewsletterSection";
 import { ScrollToTopButton } from "@/components/home/ScrollToTopButton";
+import DigitalIdentityPage from "@/app/digital-identity/page";
 
 export const metadata: Metadata = {
   title: "MST Blockchain — Enterprise Layer-1 Built for Real-World Scale",
@@ -27,6 +28,7 @@ export default function HomePage() {
       <BlogSection />
       <ReadyToBuildSection />
       <NewsletterSection />
+      <DigitalIdentityPage />
       <ScrollToTopButton />
     </main>
   );

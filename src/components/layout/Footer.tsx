@@ -142,8 +142,8 @@ const FOOTER_COLUMNS = [
 ];
 
 const LEGAL_LINKS = [
-  { label: "Privacy Policy", href: "/legal/privacy" },
-  { label: "Terms of Use", href: "/legal/terms" },
+  { label: "Privacy Policy", href: "/privacy-policy" },
+  { label: "Terms of Use", href: "/terms-condition" },
   { label: "Important Notice", href: "/legal/notice" },
 ];
 
@@ -278,9 +278,8 @@ export function Footer() {
           ].map((pillar, idx) => (
             <div
               key={idx}
-              className={`relative h-full items-end ${
-                pillar.mobileHidden ? "hidden sm:flex" : "flex"
-              }`}
+              className={`relative h-full items-end ${pillar.mobileHidden ? "hidden sm:flex" : "flex"
+                }`}
             >
               {/* Dotted Vertical Pillar Frame Extending Upward */}
               <div

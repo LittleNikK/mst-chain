@@ -5,12 +5,12 @@ import Image from "next/image";
 import {
   ArrowLeft,
   ArrowRight,
-  ArrowUpRight,
-  Newspaper,
   Cpu,
-  Smartphone,
+  Newspaper,
   ShieldCheck,
+  Smartphone,
 } from "lucide-react";
+import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
 interface BlogPost {
@@ -248,20 +248,17 @@ export function BlogSection() {
               BLOG &amp; <span className="text-[#e22b35]">COMMUNITY</span>
             </h2>
 
-            <button
-              type="button"
+            <BrandButton
+              tone="light"
+              size="lg"
               onClick={() =>
                 scrollToIndex(
                   activeIndex < BLOGS.length - 1 ? BLOGS.length - 1 : 0
                 )
               }
-              className="inline-flex cursor-pointer items-center gap-4 rounded-[12px] border border-[#E5E7EB] dark:border-transparent bg-white pl-5 pr-1.5 py-1.5 text-[14px] font-medium text-[#131314] dark:text-[#111] shadow-[0_2px_10px_rgba(15,23,42,0.06)] dark:shadow-none transition-opacity hover:opacity-90"
             >
-              <span>View All</span>
-              <span className="grid h-[38px] w-[38px] place-items-center rounded-[9px] bg-[#e52b3c] text-white">
-                <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
-              </span>
-            </button>
+              View All
+            </BrandButton>
           </div>
 
           {/* Horizontal Controls Row */}
@@ -322,11 +319,10 @@ export function BlogSection() {
                         className="blog-card w-[250px] shrink-0 sm:w-[265px]"
                       >
                         <div
-                          className={`group relative flex min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none ${
-                            isFocused
-                              ? "border-[#D1D5DB] dark:border-[#464b59]"
-                              : "border-[#EFEFEF] dark:border-[#2c303a]"
-                          }`}
+                          className={`group relative flex min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none ${isFocused
+                            ? "border-[#D1D5DB] dark:border-[#464b59]"
+                            : "border-[#EFEFEF] dark:border-[#2c303a]"
+                            }`}
                         >
                           {/* Crimson bottom glow on hover */}
                           <div
@@ -394,11 +390,10 @@ export function BlogSection() {
                     type="button"
                     aria-label={`Scroll to ${blog.title}`}
                     onClick={() => scrollToIndex(index)}
-                    className={`h-[3px] cursor-pointer border-0 transition-all duration-300 ${
-                      activeIndex === index
-                        ? "w-11 bg-[#e52b3c]"
-                        : "w-5 bg-[#D1D5DB] dark:bg-[#383b45] hover:bg-[#9CA3AF] dark:hover:bg-[#555b69]"
-                    }`}
+                    className={`h-[3px] cursor-pointer border-0 transition-all duration-300 ${activeIndex === index
+                      ? "w-11 bg-[#e52b3c]"
+                      : "w-5 bg-[#D1D5DB] dark:bg-[#383b45] hover:bg-[#9CA3AF] dark:hover:bg-[#555b69]"
+                      }`}
                   />
                 ))}
               </div>
