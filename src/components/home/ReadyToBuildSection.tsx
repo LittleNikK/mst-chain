@@ -68,6 +68,7 @@ export function ReadyToBuildSection() {
     isHovering: false,
     tx: new Float32Array(ACTIVE_BOX_COUNT),
     ty: new Float32Array(ACTIVE_BOX_COUNT),
+    glow: new Float32Array(ACTIVE_BOX_COUNT),
   });
 
   useEffect(() => {
@@ -106,6 +107,7 @@ export function ReadyToBuildSection() {
 
           let targetX = 0;
           let targetY = 0;
+          let targetGlow = 0;
 
           if (p.isHovering) {
             const rect = el.getBoundingClientRect();
@@ -122,22 +124,35 @@ export function ReadyToBuildSection() {
               const dirY = dist > 0.5 ? dy / dist : 0;
               targetX = dirX * strength * maxPush;
               targetY = dirY * strength * maxPush;
+              targetGlow = strength;
             }
           }
 
-          p.tx[i] += (targetX - p.tx[i]) * 0.16;
-          p.ty[i] += (targetY - p.ty[i]) * 0.16;
+          p.tx[i] += (targetX - p.tx[i]) * 0.34;
+          p.ty[i] += (targetY - p.ty[i]) * 0.34;
+          p.glow[i] += (targetGlow - p.glow[i]) * 0.34;
 
           if (
             Math.abs(p.tx[i]) < 0.05 &&
             Math.abs(p.ty[i]) < 0.05 &&
+            p.glow[i] < 0.02 &&
             !p.isHovering
           ) {
             p.tx[i] = 0;
             p.ty[i] = 0;
+            p.glow[i] = 0;
           }
 
           el.style.transform = `translate3d(${p.tx[i].toFixed(2)}px, ${p.ty[i].toFixed(2)}px, 0)`;
+
+          if (p.glow[i] > 0.02) {
+            const g = p.glow[i];
+            el.style.filter = `brightness(${(1 + g * 1.6).toFixed(2)})`;
+            el.style.backgroundColor = `rgba(255, 255, 255, ${(0.45 + g * 0.55).toFixed(2)})`;
+          } else {
+            el.style.filter = "";
+            el.style.backgroundColor = "";
+          }
         }
       }
 
@@ -167,7 +182,7 @@ export function ReadyToBuildSection() {
     <section
       ref={sectionRef}
       aria-label="Ready to build on MST Chain"
-      className="relative z-[35] w-full bg-[#000000] py-14 lg:py-16 overflow-x-clip"
+      className="relative z-[35] w-full bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
     >
       {/* Subtle Architectural Micro-Dots Backdrop */}
       <div
@@ -180,7 +195,7 @@ export function ReadyToBuildSection() {
           ref={cardRef}
           onMouseMove={handleMouseMove}
           onMouseLeave={handleMouseLeave}
-          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-8 py-12 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          className={`relative overflow-hidden rounded-[20px] border border-white/10 px-5 py-9 sm:px-12 sm:py-14 lg:px-16 lg:py-16 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
             inView ? "opacity-100 translate-y-0" : "opacity-0 translate-y-5"
           }`}
           style={{
@@ -201,7 +216,7 @@ export function ReadyToBuildSection() {
           {/* Right-Side Repelling Small Mosaic Boxes */}
           <div
             aria-hidden="true"
-            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[68%] sm:w-[58%] lg:w-[54%] grid"
+            className="pointer-events-none select-none absolute inset-y-0 right-0 w-[68%] sm:w-[58%] lg:w-[54%] grid opacity-50 sm:opacity-80 lg:opacity-100"
             style={{
               gridTemplateColumns: `repeat(${GRID_COLS}, minmax(0, 1fr))`,
               gridTemplateRows: `repeat(${GRID_ROWS}, minmax(0, 1fr))`,
@@ -227,31 +242,37 @@ export function ReadyToBuildSection() {
           {/* Left Content */}
           <div className="relative z-10 w-full max-w-[540px]">
             <h2
-              className="text-[32px] sm:text-[42px] lg:text-[48px] uppercase leading-[1.06] tracking-[-0.02em] text-[#FFFFFF]"
+              className="text-[28px] sm:text-[42px] lg:text-[48px] leading-[1.06] tracking-[-0.02em] text-[#FFFFFF]"
               style={{
                 fontFamily:
                   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
               }}
             >
-              <span className="block font-black">READY TO BUILD</span>
+              <span className="block font-black">Ready to build</span>
               <span className="block font-normal text-[#FFFFFF]/95">
-                WHAT&apos;S NEXT?
+                what&apos;s next?
               </span>
             </h2>
 
-            <p className="mt-4 max-w-[460px] text-[14px] sm:text-[15px] leading-[1.55] text-[#FFFFFF]/85">
+            <p className="mt-3 sm:mt-4 max-w-[460px] text-[13.5px] sm:text-[15px] leading-[1.55] text-[#FFFFFF]/85">
               Tell us what you want to run on MST, and our team will show you
               how. EVM-compatible, fast finality, and predictable fees.
             </p>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3.5">
-              <BrandButton href="/developers" tone="light" size="default">
+            <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
+              <BrandButton
+                href="/developers"
+                tone="light"
+                size="default"
+                className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
+              >
                 Start Building
               </BrandButton>
               <BrandButton
                 href="/enterprise#contact"
                 tone="dark"
                 size="default"
+                className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
               >
                 Talk to Our Team
               </BrandButton>
