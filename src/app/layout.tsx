@@ -3,6 +3,7 @@ import { Geist, Plus_Jakarta_Sans } from "next/font/google";
 import { Header } from "@/components/layout/Header";
 import { Footer } from "@/components/layout/Footer";
 import { ThemeProvider } from "@/components/theme/ThemeProvider";
+import Script from "next/script";
 import "./globals.css";
 
 const geistSans = Geist({
@@ -40,16 +41,11 @@ export default function RootLayout({
       className={`${geistSans.variable} ${jakarta.variable}`}
       suppressHydrationWarning
     >
-      <head>
-        {/* Dark by default; re-apply a light choice made earlier in this tab before paint. */}
-        <script
-          dangerouslySetInnerHTML={{
-            __html:
-              'try{if(sessionStorage.getItem("mst-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}',
-          }}
-        />
-      </head>
       <body className="min-h-screen bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5] antialiased transition-colors duration-200">
+        {/* Dark by default; re-apply a light choice made earlier in this tab before paint. */}
+        <Script id="theme-init" strategy="beforeInteractive">
+          {'try{if(sessionStorage.getItem("mst-theme")==="light")document.documentElement.dataset.theme="light"}catch(e){}'}
+        </Script>
         <ThemeProvider>
           <div className="min-h-screen flex flex-col">
             <Header />
