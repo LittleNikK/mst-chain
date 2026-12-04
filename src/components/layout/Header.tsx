@@ -139,17 +139,17 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "SARAL Protocol",
             description: "Streamlined enterprise deployment workflow",
-            href: "/#architecture",
+            href: "/protocol#saral",
           },
           {
             label: "WASMify",
             description: "WebAssembly runtime alongside EVM",
-            href: "/#architecture",
+            href: "/protocol#wasmify",
           },
           {
             label: "FortunX",
             description: "Non-custodial atomic swap settlement",
-            href: "/",
+            href: "/protocol#fortunx",
           },
         ],
       },
@@ -170,22 +170,22 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "BridgeKey",
             description: "Cross-chain asset & identity bridge",
-            href: "/",
+            href: "https://bridgekey.io/",
           },
           {
             label: "MST Buddy",
             description: "Developer & wallet companion",
-            href: "/",
+            href: "https://buddy.mstblockchain.com/",
           },
           {
             label: "ChainPay",
             description: "Merchant & enterprise settlement",
-            href: "/",
+            href: "https://chainpay.biz/",
           },
           {
             label: "ProofEasy",
             description: "Instant verifiable credentials",
-            href: "/",
+            href: "https://proofeasy.io/",
           },
         ],
       },
