@@ -27,22 +27,18 @@ export function NewsletterSection() {
             <Link
               href="/"
               aria-label="MST Blockchain Home"
-              className="inline-flex items-center gap-3.5 focus-visible:outline-2 focus-visible:outline-[#E22B35]"
+              className="inline-flex items-center focus-visible:outline-2 focus-visible:outline-[#E22B35]"
             >
               <img
-                src="/images/assets/mst_icon.png"
+                src="/images/assets/mst_logo_dark.png"
                 alt="MST Chain"
-                className="h-9 sm:h-10 w-auto object-contain brightness-110 dark:brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(226,43,53,0.3)]"
+                className="block dark:hidden h-9 sm:h-11 w-auto object-contain"
               />
-              <span
-                className="font-black uppercase tracking-[0.08em] text-[18px] sm:text-[20px] text-[#131314] dark:text-[#ffffff]"
-                style={{
-                  fontFamily:
-                    'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
-                }}
-              >
-                MST CHAIN
-              </span>
+              <img
+                src="/images/assets/mst_logo.png"
+                alt="MST Chain"
+                className="hidden dark:block h-9 sm:h-11 w-auto object-contain drop-shadow-[0_0_10px_rgba(226,43,53,0.3)]"
+              />
             </Link>
             <p className="mt-3 sm:mt-4 text-[13px] sm:text-[14px] leading-[1.6] text-[#4B5563] dark:text-[#9AA3A6]">
               Enterprise Layer-1 for payments, tokenization, identity, and

@@ -8,7 +8,7 @@ const ECOSYSTEM_PRODUCTS = [
   {
     name: "BridgeKey",
     tag: "Wallet",
-    image: "/images/section-developers.jpg",
+    image: "/images/products/Bridgekey_card_img.jpg",
     description:
       "A secure multi-chain wallet for transactions, cross-chain transfers, and advanced security.",
     href: "/developers",
@@ -16,7 +16,7 @@ const ECOSYSTEM_PRODUCTS = [
   {
     name: "MST Buddy",
     tag: "24/7 AI",
-    image: "/images/hero-alpenglow.jpg",
+    image: "/images/products/Buddy_card_img.jpg",
     description:
       "An AI assistant that explains, guides, and supports you across the MST ecosystem, 24/7.",
     href: "/developers",
@@ -24,7 +24,7 @@ const ECOSYSTEM_PRODUCTS = [
   {
     name: "ChainPay",
     tag: "Payments",
-    image: "/images/section-enterprise.jpg",
+    image: "/images/products/ChainPay_card_img.jpg",
     description:
       "A crypto payment gateway with ultra-low fees, easy integration, and developer support.",
     href: "/enterprise",
@@ -32,7 +32,7 @@ const ECOSYSTEM_PRODUCTS = [
   {
     name: "ProofEasy",
     tag: "Credentials",
-    image: "/images/section-validators.jpg",
+    image: "/images/products/Proof_easy_card_img.jpg",
     description:
       "Tamper-proof, instantly verifiable documents and credentials.",
     href: "/enterprise",
@@ -40,7 +40,7 @@ const ECOSYSTEM_PRODUCTS = [
   {
     name: "Masterstroke Academy",
     tag: "Education",
-    image: "/images/section-architecture.jpg",
+    image: "/images/products/Academy_card_img.jpg",
     description:
       "Hands-on Web3 training, real projects, and learning paths.",
     href: "/about",

@@ -398,27 +398,23 @@ export function Header() {
           {/* Brand Logo */}
           <Link
             href="/"
-            className="flex items-center gap-3.5 sm:gap-4 shrink-0 lg:mr-4 focus-visible:outline-2 focus-visible:outline-[#e22b35]"
+            className="flex items-center shrink-0 lg:mr-4 focus-visible:outline-2 focus-visible:outline-[#e22b35]"
             aria-label="MST Blockchain Home"
           >
             <img
-              src="/images/assets/mst_icon.png"
+              src="/images/assets/mst_logo_dark.png"
               alt="MST Chain"
-              className={`w-auto object-contain brightness-110 dark:brightness-125 contrast-110 drop-shadow-[0_0_10px_rgba(226,43,53,0.28)] dark:drop-shadow-[0_0_10px_rgba(226,43,53,0.35)] transition-all duration-300 ${
+              className={`block dark:hidden w-auto object-contain transition-all duration-300 ${
                 scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
               }`}
             />
-            <span
-              className={`font-black uppercase tracking-[0.08em] text-[#131314] dark:text-[#ffffff] whitespace-nowrap transition-all duration-300 ${
-                scrolled ? "text-[15px] sm:text-[16px]" : "text-[17px] sm:text-[18px]"
+            <img
+              src="/images/assets/mst_logo.png"
+              alt="MST Chain"
+              className={`hidden dark:block w-auto object-contain drop-shadow-[0_0_10px_rgba(226,43,53,0.35)] transition-all duration-300 ${
+                scrolled ? "h-8 sm:h-9" : "h-9 sm:h-10"
               }`}
-              style={{
-                fontFamily:
-                  'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
-              }}
-            >
-              MST CHAIN
-            </span>
+            />
           </Link>
 
           {/* Center: Quiet, Crisp Editorial Nav Links (Uppercase, no chevrons/icons) */}
