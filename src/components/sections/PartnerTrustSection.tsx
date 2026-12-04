@@ -9,15 +9,36 @@ const METRICS = [
 ];
 
 const PARTNER_LOGOS = [
-  { name: "Ethereum EVM", label: "Ethereum", src: "/logos/ethereum.svg" },
-  { name: "Chainlink", label: "Chainlink", src: "/logos/chainlink.svg" },
-  { name: "Solidity", label: "Solidity", src: "/logos/solidity.svg" },
-  { name: "IPFS", label: "IPFS", src: "/logos/ipfs.svg" },
-  { name: "Cloudflare", label: "Cloudflare", src: "/logos/cloudflare.svg" },
-  { name: "Docker", label: "Docker", src: "/logos/docker.svg" },
-  { name: "Rust", label: "Rust", src: "/logos/rust.svg" },
-  { name: "WebAssembly", label: "WebAssembly", src: "/logos/webassembly.svg" },
-  { name: "GitHub", label: "GitHub", src: "/logos/github.svg" },
+  { name: "Fireblocks", label: "Fireblocks", src: "/images/partnerships/fireblocks-logo.png" },
+  { name: "QuillAudits", label: "QuillAudits", src: "/images/partnerships/QuillAudits%20Logo.png" },
+  { name: "IDfy", label: "IDfy", src: "/images/partnerships/IDFY.png" },
+  { name: "AMLWatcher", label: "AMLWatcher", src: "/images/partnerships/AMLWatcher.png" },
+  { name: "Spores Network", label: "Spores Network", src: "/images/partnerships/Spores%20Network.png" },
+  { name: "TaskOn", label: "TaskOn", src: "/images/partnerships/Taskon.png" },
+  { name: "Unicred", label: "Unicred", src: "/images/partnerships/unicred-logo.png" },
+  { name: "Yellow", label: "Yellow", src: "/images/partnerships/Yellow.png" },
+  { name: "Yellow Capital", label: "Yellow Capital", src: "/images/partnerships/YellowCapital.png" },
+  { name: "Fystack", label: "Fystack", src: "/images/partnerships/Fystack.png" },
+  { name: "Decimal", label: "Decimal", src: "/images/partnerships/Decimal.png" },
+  { name: "Meshpay", label: "Meshpay", src: "/images/partnerships/Meshpay.png" },
+  { name: "Chaincode", label: "Chaincode", src: "/images/partnerships/chaincode.png" },
+  { name: "Cryptofi", label: "Cryptofi", src: "/images/partnerships/Cryptofi-logo.png" },
+  { name: "Dehta Labs", label: "Dehta Labs", src: "/images/partnerships/Dehta%20labs.png" },
+  { name: "Avinex", label: "Avinex", src: "/images/partnerships/avinex.png" },
+  { name: "BLYZ", label: "BLYZ", src: "/images/partnerships/BLYZ.png" },
+  { name: "Bhopal DAO", label: "Bhopal DAO", src: "/images/partnerships/Bhopal%20Dao.png" },
+  { name: "Hyper Sui", label: "Hyper Sui", src: "/images/partnerships/Hyper%20sui.png" },
+  { name: "Kann Audits", label: "Kann Audits", src: "/images/partnerships/Kann%20Audits.png" },
+  { name: "Kryptoon", label: "Kryptoon", src: "/images/partnerships/Kryptoon.png" },
+  { name: "Liquid Edge", label: "Liquid Edge", src: "/images/partnerships/Liquid%20Edge.png" },
+  { name: "CWARE", label: "CWARE", src: "/images/partnerships/logo%20CWARE.png" },
+  { name: "NR", label: "NR", src: "/images/partnerships/NR.png" },
+  { name: "Orbit", label: "Orbit", src: "/images/partnerships/Orbit%20logo.png" },
+  { name: "Shivacha Technologies", label: "Shivacha Technologies", src: "/images/partnerships/Shivacha%20Technologies.png" },
+  { name: "W3S", label: "W3S", src: "/images/partnerships/W3S%20(1).png" },
+  { name: "Wagmi Tribe", label: "Wagmi Tribe", src: "/images/partnerships/Wagmi%20tribe.png" },
+  { name: "Wizz", label: "Wizz", src: "/images/partnerships/Wizz.png" },
+  { name: "Xender Lab", label: "Xender Lab", src: "/images/partnerships/Xender%20Lab.png" },
 ];
 
 const LINE_1 = "Trusted Infrastructure";
@@ -174,20 +195,17 @@ export function PartnerTrustSection() {
                 "linear-gradient(90deg, transparent 0%, black 10%, black 90%, transparent 100%)",
             }}
           >
-            <div className="partner-marquee flex w-max items-center gap-12 sm:gap-16 py-3">
+            <div className="partner-marquee flex w-max items-center gap-8 sm:gap-12 py-3">
               {[...PARTNER_LOGOS, ...PARTNER_LOGOS].map((logo, idx) => (
                 <div
                   key={`${logo.name}-${idx}`}
-                  className="group/logo flex items-center gap-3 shrink-0 select-none opacity-85 hover:opacity-100 transition-opacity duration-300"
+                  className="group/logo flex items-center shrink-0 select-none opacity-90 hover:opacity-100 transition-opacity duration-300 rounded-[8px] bg-white/95 px-4 py-2"
                 >
                   <img
                     src={logo.src}
                     alt={logo.name}
-                    className="h-6 w-6 sm:h-7 sm:w-7 object-contain brightness-0 invert"
+                    className="h-7 sm:h-9 w-auto max-w-[150px] object-contain"
                   />
-                  <span className="text-[16px] sm:text-[18px] font-semibold tracking-[-0.01em] text-[#F3F4F6] group-hover/logo:text-[#ffffff] transition-colors">
-                    {logo.label}
-                  </span>
                 </div>
               ))}
             </div>
@@ -203,7 +221,7 @@ export function PartnerTrustSection() {
               }
             }
             .partner-marquee {
-              animation: partnerMarquee 20s linear infinite;
+              animation: partnerMarquee 55s linear infinite;
               will-change: transform;
             }
             .partner-marquee:hover {

@@ -162,7 +162,6 @@ const FOOTER_COLUMNS = [
     links: [
       { label: "About MST", href: "/about-us" },
       { label: "Blog", href: "/blogs" },
-      { label: "Press", href: "/#news" },
       { label: "Contact", href: "/contact" },
     ],
   },

@@ -1,8 +1,7 @@
 "use client";
 
 import React, { useEffect, useRef, useState } from "react";
-import Link from "next/link";
-import { ArrowUpRight } from "lucide-react";
+import { ArrowRight, ArrowUpRight, ChevronRight, X } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
@@ -39,15 +38,36 @@ interface BoxDot {
 }
 
 const HERO_PARTNER_LOGOS: PartnerLogo[] = [
-  { name: "Ethereum EVM", label: "Ethereum", src: "/logos/ethereum.svg" },
-  { name: "Chainlink", label: "Chainlink", src: "/logos/chainlink.svg" },
-  { name: "Solidity", label: "Solidity", src: "/logos/solidity.svg" },
-  { name: "IPFS", label: "IPFS", src: "/logos/ipfs.svg" },
-  { name: "Cloudflare", label: "Cloudflare", src: "/logos/cloudflare.svg" },
-  { name: "Docker", label: "Docker", src: "/logos/docker.svg" },
-  { name: "Rust", label: "Rust", src: "/logos/rust.svg" },
-  { name: "WebAssembly", label: "WebAssembly", src: "/logos/webassembly.svg" },
-  { name: "GitHub", label: "GitHub", src: "/logos/github.svg" },
+  { name: "Fireblocks", label: "Fireblocks", src: "/images/partnerships/fireblocks-logo.png" },
+  { name: "QuillAudits", label: "QuillAudits", src: "/images/partnerships/QuillAudits%20Logo.png" },
+  { name: "IDfy", label: "IDfy", src: "/images/partnerships/IDFY.png" },
+  { name: "AMLWatcher", label: "AMLWatcher", src: "/images/partnerships/AMLWatcher.png" },
+  { name: "Spores Network", label: "Spores Network", src: "/images/partnerships/Spores%20Network.png" },
+  { name: "TaskOn", label: "TaskOn", src: "/images/partnerships/Taskon.png" },
+  { name: "Unicred", label: "Unicred", src: "/images/partnerships/unicred-logo.png" },
+  { name: "Yellow", label: "Yellow", src: "/images/partnerships/Yellow.png" },
+  { name: "Yellow Capital", label: "Yellow Capital", src: "/images/partnerships/YellowCapital.png" },
+  { name: "Fystack", label: "Fystack", src: "/images/partnerships/Fystack.png" },
+  { name: "Decimal", label: "Decimal", src: "/images/partnerships/Decimal.png" },
+  { name: "Meshpay", label: "Meshpay", src: "/images/partnerships/Meshpay.png" },
+  { name: "Chaincode", label: "Chaincode", src: "/images/partnerships/chaincode.png" },
+  { name: "Cryptofi", label: "Cryptofi", src: "/images/partnerships/Cryptofi-logo.png" },
+  { name: "Dehta Labs", label: "Dehta Labs", src: "/images/partnerships/Dehta%20labs.png" },
+  { name: "Avinex", label: "Avinex", src: "/images/partnerships/avinex.png" },
+  { name: "BLYZ", label: "BLYZ", src: "/images/partnerships/BLYZ.png" },
+  { name: "Bhopal DAO", label: "Bhopal DAO", src: "/images/partnerships/Bhopal%20Dao.png" },
+  { name: "Hyper Sui", label: "Hyper Sui", src: "/images/partnerships/Hyper%20sui.png" },
+  { name: "Kann Audits", label: "Kann Audits", src: "/images/partnerships/Kann%20Audits.png" },
+  { name: "Kryptoon", label: "Kryptoon", src: "/images/partnerships/Kryptoon.png" },
+  { name: "Liquid Edge", label: "Liquid Edge", src: "/images/partnerships/Liquid%20Edge.png" },
+  { name: "CWARE", label: "CWARE", src: "/images/partnerships/logo%20CWARE.png" },
+  { name: "NR", label: "NR", src: "/images/partnerships/NR.png" },
+  { name: "Orbit", label: "Orbit", src: "/images/partnerships/Orbit%20logo.png" },
+  { name: "Shivacha Technologies", label: "Shivacha Technologies", src: "/images/partnerships/Shivacha%20Technologies.png" },
+  { name: "W3S", label: "W3S", src: "/images/partnerships/W3S%20(1).png" },
+  { name: "Wagmi Tribe", label: "Wagmi Tribe", src: "/images/partnerships/Wagmi%20tribe.png" },
+  { name: "Wizz", label: "Wizz", src: "/images/partnerships/Wizz.png" },
+  { name: "Xender Lab", label: "Xender Lab", src: "/images/partnerships/Xender%20Lab.png" },
 ];
 
 const BOX_CANVAS_PAD = 24;
@@ -259,20 +279,17 @@ function PartnerMarquee() {
             "linear-gradient(90deg, transparent 0%, black 8%, black 92%, transparent 100%)",
         }}
       >
-        <div className="hero-partner-marquee flex w-max items-center gap-8 sm:gap-14 py-1">
+        <div className="hero-partner-marquee flex w-max items-center gap-8 sm:gap-12 py-1">
           {[...HERO_PARTNER_LOGOS, ...HERO_PARTNER_LOGOS].map((logo, idx) => (
             <div
               key={`${logo.name}-${idx}`}
-              className="flex items-center gap-2.5 shrink-0 select-none opacity-100 transition-opacity"
+              className="flex items-center shrink-0 select-none opacity-90 hover:opacity-100 transition-opacity rounded-[6px] bg-white/80 dark:bg-white/95 px-3 py-1.5"
             >
               <img
                 src={logo.src}
                 alt={logo.name}
-                className="h-5 w-5 object-contain brightness-0 dark:invert drop-shadow-[0_0_8px_rgba(15,23,42,0.12)] dark:drop-shadow-[0_0_8px_rgba(255,255,255,0.28)]"
+                className="h-6 sm:h-7 w-auto max-w-[130px] object-contain"
               />
-              <span className="text-[13px] font-semibold tracking-[-0.01em] text-[#131314] dark:text-[#FFFFFF]">
-                {logo.label}
-              </span>
             </div>
           ))}
         </div>
@@ -288,7 +305,7 @@ function PartnerMarquee() {
           }
         }
         .hero-partner-marquee {
-          animation: heroPartnerMarquee 22s linear infinite;
+          animation: heroPartnerMarquee 55s linear infinite;
           will-change: transform;
         }
         .hero-partner-marquee:hover {
@@ -300,12 +317,21 @@ function PartnerMarquee() {
 }
 
 function LatestUpdateDrawer() {
+  const [pinnedOpen, setPinnedOpen] = useState(false);
+
   return (
     <aside
       aria-label="Latest Ecosystem Update"
       className="pointer-events-auto group/update fixed right-0 top-1/2 -translate-y-1/2 z-40 hidden lg:flex items-center"
     >
-      <div className="relative flex flex-col items-center justify-between py-4 px-2.5 h-[196px] rounded-l-[14px] bg-white/95 dark:bg-[#141518]/95 backdrop-blur-md border border-r-0 border-[#131314]/15 dark:border-white/15 border-l-[3px] border-l-[#e22b35] shadow-[0_12px_36px_rgba(15,23,42,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-300 group-hover/update:translate-x-1">
+      <button
+        type="button"
+        onClick={() => setPinnedOpen((prev) => !prev)}
+        aria-label="Toggle Latest from MST"
+        className={`relative flex flex-col items-center justify-between py-4 px-2.5 h-[196px] rounded-l-[14px] bg-white/95 dark:bg-[#141518]/95 backdrop-blur-md border border-r-0 border-[#131314]/15 dark:border-white/15 border-l-[3px] border-l-[#e22b35] shadow-[0_12px_36px_rgba(15,23,42,0.12)] dark:shadow-[0_12px_36px_rgba(0,0,0,0.65)] cursor-pointer transition-transform duration-300 ${
+          pinnedOpen ? "translate-x-1" : "group-hover/update:translate-x-1"
+        }`}
+      >
         <span className="h-2.5 w-2.5 rounded-full bg-[#e22b35] shadow-[0_0_10px_rgba(226,43,53,0.9)]" />
         <span
           className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#374151] dark:text-[#D4D4D8] whitespace-nowrap"
@@ -316,37 +342,92 @@ function LatestUpdateDrawer() {
         <span className="w-6 h-6 rounded-full bg-[#F3F4F6] dark:bg-[#27272A] text-[10px] font-bold text-[#131314] dark:text-[#ffffff] flex items-center justify-center">
           01
         </span>
-      </div>
+      </button>
 
-      <div className="w-0 overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] group-hover/update:w-[290px]">
-        <Link
-          href="/news"
-          className="block w-[290px] overflow-hidden rounded-l-[14px] bg-white/95 dark:bg-[#141518]/95 backdrop-blur-xl border border-r-0 border-[#131314]/15 dark:border-white/15 text-left shadow-[0_20px_50px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)]"
-        >
-          <div className="h-[116px] w-full overflow-hidden bg-[#F3F4F6] dark:bg-[#1D1F24]">
+      <div
+        className={`overflow-hidden transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+          pinnedOpen ? "w-[340px]" : "w-0 group-hover/update:w-[340px]"
+        }`}
+      >
+        <div className="w-[340px] overflow-hidden rounded-l-[16px] bg-white/98 dark:bg-[#141518]/98 backdrop-blur-xl border border-r-0 border-[#131314]/15 dark:border-white/15 text-left shadow-[0_20px_50px_rgba(15,23,42,0.16)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.85)] p-4">
+          {/* Top Header */}
+          <div className="flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="h-2.5 w-2.5 rounded-[3px] bg-[#E22B35] shadow-[0_0_8px_rgba(226,43,53,0.6)]" />
+              <span className="font-mono text-[10.5px] font-bold uppercase tracking-[0.12em] text-[#131314] dark:text-white">
+                LATEST FROM MST
+              </span>
+            </div>
+            <div className="flex items-center gap-2 text-[#6B7280] dark:text-[#9CA3AF]">
+              <span className="font-mono text-[10.5px] font-semibold">01/01</span>
+              <ChevronRight className="w-3.5 h-3.5" />
+              <button
+                type="button"
+                onClick={() => setPinnedOpen(false)}
+                aria-label="Close latest update"
+                className="hover:text-[#131314] dark:hover:text-white transition-colors cursor-pointer"
+              >
+                <X className="w-3.5 h-3.5" />
+              </button>
+            </div>
+          </div>
+
+          {/* Meta Row */}
+          <div className="mt-3.5 flex items-center gap-2.5">
+            <span className="rounded-full bg-[#E22B35] px-2.5 py-0.5 text-[9.5px] font-bold uppercase tracking-[0.08em] text-white shadow-[0_4px_12px_rgba(226,43,53,0.4)]">
+              NEW
+            </span>
+            <span className="font-mono text-[9.5px] font-semibold uppercase tracking-[0.06em] text-[#6B7280] dark:text-[#9CA3AF]">
+              PRODUCT · PARTNERSHIP · TODAY
+            </span>
+          </div>
+
+          {/* ArcadeX Visual */}
+          <div className="mt-3 overflow-hidden rounded-[10px] border border-black/10 dark:border-white/10 bg-[#EAECEF]">
             <img
-              src="/images/section-enterprise.jpg"
-              alt="Enterprise RWA & Payments on MST"
-              className="h-full w-full object-cover object-center"
+              src="/images/arcadex-banner.png"
+              alt="ArcadeX Gaming Partner on MST"
+              className="w-full h-[168px] object-cover object-top"
             />
           </div>
 
-          <div className="p-4">
-            <div className="flex items-center gap-2 text-[11px] font-medium uppercase tracking-[0.08em] text-[#6B7280] dark:text-[#9CA3AF]">
-              <span className="h-1.5 w-1.5 rounded-full bg-[#e22b35]" />
-              <span>Dec 2026</span>
+          {/* Title & Copy */}
+          <h3 className="mt-3.5 text-[15.5px] font-black uppercase leading-[1.2] tracking-[-0.015em] text-[#131314] dark:text-[#ffffff]">
+            LAUNCHED ARCADEX, OUR BRAND NEW GAMING PARTNER
+          </h3>
+
+          <p className="mt-2 text-[12px] leading-[1.5] text-[#4B5563] dark:text-[#9CA3AF]">
+            ArcadeX joins MST as our gaming partner, bringing on-chain play and
+            rewards to the ecosystem.
+          </p>
+
+          {/* Footer Row */}
+          <div className="mt-3.5 pt-3 border-t border-black/10 dark:border-white/10 flex items-center justify-between gap-3">
+            <div className="flex items-center gap-2">
+              <span className="inline-flex h-7 w-7 items-center justify-center rounded-full bg-[#18191d] text-[11px] font-bold text-white border border-white/10">
+                A
+              </span>
+              <span className="text-[12.5px] font-semibold text-[#131314] dark:text-white">
+                ArcadeX
+              </span>
             </div>
 
-            <h3 className="mt-2 text-[15px] font-bold leading-[1.3] tracking-[-0.01em] text-[#131314] dark:text-[#ffffff]">
-              Enterprise RWA &amp; Payments on MST
-            </h3>
-
-            <p className="mt-1.5 text-[12px] leading-[1.5] text-[#4B5563] dark:text-[#9CA3AF]">
-              Institutional asset settlement at 4,000+ TPS with deterministic
-              PoSA finality.
-            </p>
+            <a
+              href="https://mstblockchain.com/games/"
+              target="_blank"
+              rel="noopener noreferrer"
+              className="inline-flex items-center gap-1.5 rounded-full bg-[#131314] dark:bg-white px-3.5 py-2 text-[10px] font-bold uppercase tracking-[0.08em] text-white dark:text-[#131314] hover:bg-[#E22B35] dark:hover:bg-[#E22B35] dark:hover:text-white transition-colors"
+            >
+              <span>READ MORE</span>
+              <ArrowRight className="w-3 h-3" />
+            </a>
           </div>
-        </Link>
+
+          {/* Active indicator bar */}
+          <div className="mt-3 flex justify-center">
+            <span className="h-1 w-4 rounded-full bg-[#E22B35]" />
+          </div>
+        </div>
       </div>
     </aside>
   );
@@ -728,7 +809,7 @@ export function HeroSection() {
                 Talk to Our Team
               </BrandButton>
               <BrandButton
-                href="https://build.mstblockchain.com/"
+                href="https://docs.mstblockchain.com/developer-docs"
                 external
                 tone="light"
                 size="lg"

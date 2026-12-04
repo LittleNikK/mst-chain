@@ -36,8 +36,8 @@ const NAV_SECTIONS: NavSection[] = [
     featured: {
       tag: "Solutions",
       title: "Enterprise-grade Layer-1 rails built for real-world scale.",
-      image: "/images/section-enterprise.jpg",
-      href: "/",
+      image: "/images/navbar/Solution_section_img.png",
+      href: "/enterprise",
     },
     columns: [
       {
@@ -97,8 +97,8 @@ const NAV_SECTIONS: NavSection[] = [
     featured: {
       tag: "Build",
       title: "Deploy with EVM tooling, WASMify, and SARAL.",
-      image: "/images/section-developers.jpg",
-      href: "/#architecture",
+      image: "/images/navbar/Build_section_img.jpg",
+      href: "/developer-hub",
     },
     columns: [
       {
@@ -160,8 +160,8 @@ const NAV_SECTIONS: NavSection[] = [
     featured: {
       tag: "Ecosystem",
       title: "Explore live dApps, validators, and builder grants.",
-      image: "/images/section-validators.jpg",
-      href: "/",
+      image: "/images/navbar/Ecosystem_section_img.png",
+      href: "/mst-dao",
     },
     columns: [
       {
@@ -221,7 +221,7 @@ const NAV_SECTIONS: NavSection[] = [
     featured: {
       tag: "About MST",
       title: "Engineered by Masterstroke Technosoft in Pune.",
-      image: "/images/section-enterprise.jpg",
+      image: "/images/navbar/About_section_img.png",
       href: "/about-us",
     },
     columns: [
@@ -236,7 +236,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Contact",
             description: "Connect with our enterprise team",
-            href: "/",
+            href: "/contact",
           },
         ],
       },
@@ -247,11 +247,6 @@ const NAV_SECTIONS: NavSection[] = [
             label: "Blog",
             description: "Engineering notes & ecosystem releases",
             href: "/blogs",
-          },
-          {
-            label: "Press",
-            description: "Announcements & media kit",
-            href: "/",
           },
         ],
       },
@@ -278,7 +273,8 @@ export function Header() {
       return (
         pathname === "/about" ||
         pathname.startsWith("/about-us") ||
-        pathname.startsWith("/blogs")
+        pathname.startsWith("/blogs") ||
+        pathname.startsWith("/contact")
       );
     }
     if (section.label === "Ecosystem") {
@@ -478,7 +474,8 @@ export function Header() {
             </button>
 
             <BrandButton
-              href="/#architecture"
+              href="https://docs.mstblockchain.com/developer-docs"
+              external
               tone={theme === "light" ? "dark" : "light"}
               size="compact"
             >
@@ -685,7 +682,8 @@ export function Header() {
           </nav>
 
           <BrandButton
-            href="/#architecture"
+            href="https://docs.mstblockchain.com/developer-docs"
+            external
             tone={theme === "light" ? "dark" : "light"}
             size="default"
             onClick={() => setMobileOpen(false)}
