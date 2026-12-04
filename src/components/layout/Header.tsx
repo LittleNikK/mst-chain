@@ -11,6 +11,7 @@ type MegaLink = {
   label: string;
   description: string;
   href: string;
+  external?: boolean;
 };
 
 type MegaColumn = {
@@ -116,7 +117,8 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Documentation",
             description: "Architecture specs & deployment guides",
-            href: "/#architecture",
+            href: "https://docs.mstblockchain.com/",
+            external: true,
           },
         ],
       },
@@ -126,7 +128,8 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Mainnet",
             description: "Live PoSA production network",
-            href: "/#architecture",
+            href: "https://mstblockchain.com/portal/tokens-scan",
+            external: true,
           },
         ],
       },
@@ -192,7 +195,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "MST DAO",
             description: "On-chain stake-backed governance",
-            href: "/",
+            href: "/mst-dao",
           },
           {
             label: "Ambassadors",
@@ -202,7 +205,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Grants",
             description: "Funding for teams shipping on MST",
-            href: "/",
+            href: "/grants",
           },
           {
             label: "Events",
@@ -219,7 +222,7 @@ const NAV_SECTIONS: NavSection[] = [
       tag: "About MST",
       title: "Engineered by Masterstroke Technosoft in Pune.",
       image: "/images/section-enterprise.jpg",
-      href: "/#architecture",
+      href: "/about-us",
     },
     columns: [
       {
@@ -228,7 +231,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "About MST",
             description: "Engineered by Masterstroke Technosoft",
-            href: "/#architecture",
+            href: "/about-us",
           },
           {
             label: "Contact",
@@ -272,10 +275,14 @@ export function Header() {
   const sectionHasActiveRoute = (section: NavSection) => {
     if (pathname === "/") return false;
     if (section.label === "About") {
-      return pathname === "/about";
+      return pathname === "/about" || pathname.startsWith("/about-us");
     }
     if (section.label === "Ecosystem") {
-      return pathname === "/news";
+      return (
+        pathname === "/news" ||
+        pathname.startsWith("/grants") ||
+        pathname.startsWith("/mst-dao")
+      );
     }
     if (section.label === "Build") {
       return (
@@ -562,22 +569,43 @@ export function Header() {
                   </span>
 
                   <ul className="flex flex-col gap-3.5">
-                    {col.items.map((item) => (
-                      <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpenMenu(null)}
-                          className="group block"
-                        >
-                          <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
-                            {item.label}
-                          </div>
-                          <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
-                            {item.description}
-                          </p>
-                        </Link>
-                      </li>
-                    ))}
+                    {col.items.map((item) => {
+                      const isExternal =
+                        item.external || item.href.startsWith("http");
+                      return (
+                        <li key={item.label}>
+                          {isExternal ? (
+                            <a
+                              href={item.href}
+                              target="_blank"
+                              rel="noopener noreferrer"
+                              onClick={() => setOpenMenu(null)}
+                              className="group block"
+                            >
+                              <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
+                                {item.label}
+                              </div>
+                              <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
+                                {item.description}
+                              </p>
+                            </a>
+                          ) : (
+                            <Link
+                              href={item.href}
+                              onClick={() => setOpenMenu(null)}
+                              className="group block"
+                            >
+                              <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
+                                {item.label}
+                              </div>
+                              <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
+                                {item.description}
+                              </p>
+                            </Link>
+                          )}
+                        </li>
+                      );
+                    })}
                   </ul>
                 </div>
               ))}
@@ -619,16 +647,29 @@ export function Header() {
                           <span className="text-[11px] font-medium uppercase tracking-wider text-[#e22b35]">
                             {col.heading}
                           </span>
-                          {col.items.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                            >
-                              {item.label}
-                            </Link>
-                          ))}
+                          {col.items.map((item) =>
+                            item.external || item.href.startsWith("http") ? (
+                              <a
+                                key={item.label}
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setMobileOpen(false)}
+                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                              >
+                                {item.label}
+                              </a>
+                            ) : (
+                              <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                              >
+                                {item.label}
+                              </Link>
+                            )
+                          )}
                         </div>
                       ))}
                     </div>

@@ -123,7 +123,7 @@ export default function ContactPage() {
         className="pointer-events-none absolute inset-0 bg-micro-dots opacity-45 dark:opacity-25"
       />
       {/* Hero Section */}
-      <section className="relative overflow-hidden pt-28 sm:pt-36 pb-12 sm:pb-16">
+      <section className="relative overflow-hidden pt-24 sm:pt-36 pb-10 sm:pb-16">
         <div
           aria-hidden="true"
           className="pointer-events-none absolute -top-28 right-0 h-[360px] w-[360px] rounded-full bg-[#e22b35]/[0.06] dark:bg-[#e22b35]/[0.10] blur-3xl"
@@ -133,7 +133,7 @@ export default function ContactPage() {
           {/* Breadcrumb */}
           <nav
             aria-label="Breadcrumb"
-            className="mb-8 flex items-center gap-2 font-mono text-[12px] tracking-[0.04em] text-[#4B5563] dark:text-[#9AA3A6]"
+            className="mb-6 sm:mb-8 flex items-center gap-2 font-mono text-[12px] tracking-[0.04em] text-[#4B5563] dark:text-[#9AA3A6]"
           >
             <Link
               href="/"
@@ -149,10 +149,10 @@ export default function ContactPage() {
             </span>
           </nav>
 
-          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-8">
+          <div className="flex flex-col lg:flex-row lg:items-center justify-between gap-7 lg:gap-8">
             <div className="max-w-[700px]">
               <h1
-                className="text-[clamp(2.6rem,6.4vw,5.25rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#131314] dark:text-white"
+                className="text-[clamp(2.15rem,6.4vw,5.25rem)] font-black uppercase leading-[0.94] tracking-[-0.03em] text-[#131314] dark:text-white"
                 style={{
                   fontFamily:
                     'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
@@ -162,25 +162,26 @@ export default function ContactPage() {
                 <span className="text-[#e22b35]">together.</span>
               </h1>
 
-              <p className="mt-5 max-w-[560px] text-[16px] sm:text-[18px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD]">
+              <p className="mt-4 sm:mt-5 max-w-[560px] text-[15px] sm:text-[18px] leading-[1.6] text-[#4B5563] dark:text-[#C6CCCD]">
                 Tell us what you need. We&rsquo;ll route you to the right team.
               </p>
             </div>
 
-            <div className="flex flex-wrap items-center gap-3.5 shrink-0">
+            <div className="flex flex-col sm:flex-row sm:flex-wrap items-stretch sm:items-center gap-3.5 w-full lg:w-auto lg:shrink-0">
               <BrandButton
                 href="#form"
                 tone={theme === "light" ? "dark" : "light"}
                 size="lg"
+                className="w-full sm:w-auto"
               >
                 Book a demo
               </BrandButton>
 
               <a
                 href="mailto:support@mstblockchain.com"
-                className="inline-flex h-[54px] items-center gap-2.5 rounded-[10px] border border-[#131314]/15 dark:border-white/15 bg-white/75 dark:bg-white/[0.04] px-5 text-[14px] font-semibold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] hover:text-[#e22b35]"
+                className="inline-flex min-h-[50px] sm:h-[54px] w-full sm:w-auto items-center justify-center gap-2.5 rounded-[10px] border border-[#131314]/15 dark:border-white/15 bg-white/75 dark:bg-white/[0.04] px-4 sm:px-5 text-[13px] sm:text-[14px] font-semibold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] hover:text-[#e22b35] break-all sm:break-normal"
               >
-                <Mail className="h-4 w-4 text-[#e22b35]" />
+                <Mail className="h-4 w-4 shrink-0 text-[#e22b35]" />
                 <span>support@mstblockchain.com</span>
               </a>
             </div>
@@ -195,7 +196,7 @@ export default function ContactPage() {
       >
         <div className="grid grid-cols-1 lg:grid-cols-12">
           {/* Right Side: Open Architectural Form */}
-          <div className="relative z-10 lg:col-span-7 lg:order-2 bg-[#E6D6BC]/65 dark:bg-[#0B0D11] border-t lg:border-l border-[#131314]/10 dark:border-white/10 px-6 sm:px-10 lg:pl-24 xl:pl-28 lg:pr-[max(3rem,calc((100vw-1360px)/2+3rem))] py-14 sm:py-20">
+          <div className="relative z-10 lg:col-span-7 lg:order-2 bg-[#E6D6BC]/65 dark:bg-[#0B0D11] border-t lg:border-l border-[#131314]/10 dark:border-white/10 px-4 sm:px-10 lg:pl-24 xl:pl-28 lg:pr-[max(3rem,calc((100vw-1360px)/2+3rem))] py-10 sm:py-16 lg:py-20">
             <div className="max-w-[640px]">
               <h2
                 className="text-[clamp(1.75rem,3vw,2.35rem)] font-black uppercase tracking-[-0.02em] text-[#131314] dark:text-white"
@@ -390,7 +391,7 @@ export default function ContactPage() {
                     <button
                       type="submit"
                       disabled={submitting}
-                      className="inline-flex h-12 items-center justify-center rounded-[4px] bg-[#9E1F2A] hover:bg-[#e22b35] disabled:opacity-60 px-7 text-[12px] font-bold uppercase tracking-[0.09em] text-white transition-colors cursor-pointer"
+                      className="inline-flex w-full sm:w-auto h-12 items-center justify-center rounded-[4px] bg-[#9E1F2A] hover:bg-[#e22b35] disabled:opacity-60 px-7 text-[12px] font-bold uppercase tracking-[0.09em] text-white transition-colors cursor-pointer"
                     >
                       {submitting ? "Sending..." : "Send request"}
                     </button>
@@ -412,8 +413,8 @@ export default function ContactPage() {
           </div>
 
           {/* Left Side: Dark Contrast Contact Info Card */}
-          <div className="relative z-20 lg:col-span-5 lg:order-1 px-6 sm:px-10 lg:pl-[max(3rem,calc((100vw-1360px)/2+3rem))] lg:pr-0 py-14 sm:py-20 flex items-start justify-center lg:justify-end">
-            <div className="w-full max-w-[460px] lg:-mr-14 xl:-mr-16 bg-[#2B191B] dark:bg-[#141519] border border-white/12 p-8 sm:p-10 text-white shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
+          <div className="relative z-20 lg:col-span-5 lg:order-1 px-4 sm:px-10 lg:pl-[max(3rem,calc((100vw-1360px)/2+3rem))] lg:pr-0 py-10 sm:py-16 lg:py-20 flex items-start justify-center lg:justify-end">
+            <div className="w-full max-w-[460px] lg:-mr-14 xl:-mr-16 bg-[#2B191B] dark:bg-[#141519] border border-white/12 p-6 sm:p-10 text-white shadow-[0_24px_60px_rgba(15,23,42,0.22)] dark:shadow-[0_24px_60px_rgba(0,0,0,0.65)]">
               <h3
                 className="text-[24px] sm:text-[28px] font-black uppercase leading-[1.12] tracking-[0.01em] text-white"
                 style={{

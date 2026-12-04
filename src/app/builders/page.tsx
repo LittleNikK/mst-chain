@@ -261,7 +261,7 @@ npx hardhat run scripts/deploy.js --network mst`,
           "Winners: Neonat, Elevate, ChainSentinel",
         ],
         ctaLabel: "Explore events",
-        href: "https://docs.mstblockchain.com/",
+        href: "https://build.mstblockchain.com/",
         external: true,
       },
       {
