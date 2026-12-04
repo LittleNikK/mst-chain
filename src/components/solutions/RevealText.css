@@ -1,0 +1,21 @@
+.reveal__mask {
+  display: block;
+  overflow: hidden;
+  padding-bottom: 0.08em;
+  margin-bottom: -0.08em;
+}
+
+.reveal__line {
+  display: block;
+  transform: translateY(110%);
+  opacity: 0;
+  transition:
+    transform 0.75s cubic-bezier(0.22, 1, 0.36, 1) var(--d, 0s),
+    opacity 0.55s ease-out var(--d, 0s);
+  will-change: transform, opacity;
+}
+
+.reveal.is-active .reveal__line {
+  transform: translateY(0);
+  opacity: 1;
+}

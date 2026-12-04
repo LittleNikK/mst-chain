@@ -62,7 +62,9 @@ export function BrandButton({
 }: BrandButtonProps) {
   const labelText = extractText(children);
   const [displayText, setDisplayText] = useState(labelText ?? "");
+  const [isTouchActive, setIsTouchActive] = useState(false);
   const rafRef = useRef<number>(0);
+  const touchTimerRef = useRef<ReturnType<typeof setTimeout> | null>(null);
 
   useEffect(() => {
     setDisplayText(labelText ?? "");
@@ -71,6 +73,7 @@ export function BrandButton({
   useEffect(() => {
     return () => {
       if (rafRef.current) cancelAnimationFrame(rafRef.current);
+      if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
     };
   }, []);
 
@@ -119,6 +122,13 @@ export function BrandButton({
     if (labelText) setDisplayText(labelText);
   };
 
+  const triggerTouchEffect = () => {
+    setIsTouchActive(true);
+    if (touchTimerRef.current) clearTimeout(touchTimerRef.current);
+    touchTimerRef.current = setTimeout(() => setIsTouchActive(false), 450);
+    handleMouseEnter();
+  };
+
   const sizeConfig = {
     compact: {
       outer: "h-[40px] pl-4 pr-[46px] text-[12px]",
@@ -142,17 +152,19 @@ export function BrandButton({
       ? "bg-[#18191C] text-[#ffffff] border border-white/20 hover:border-[#e22b35]"
       : "bg-[#ffffff] text-[#131314] border border-[#131314]/25 hover:border-[#e22b35] shadow-xs";
 
-  const baseClass = `group/btn relative inline-flex items-center justify-between overflow-hidden rounded-[10px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer select-none transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${sizeConfig.outer} ${surfaceClass} ${className}`;
+  const baseClass = `group/btn relative inline-flex items-center justify-between overflow-hidden rounded-[10px] font-semibold tracking-[-0.01em] whitespace-nowrap cursor-pointer select-none transition-all duration-300 active:scale-[0.98] focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${sizeConfig.outer} ${surfaceClass} ${isTouchActive ? "!border-[#e22b35]" : ""} ${className}`;
 
   const inner = (
     <>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[3px] bottom-[3px] right-[3px] rounded-[7px] bg-[#e22b35] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sizeConfig.box}`}
+        className={`pointer-events-none absolute top-[3px] bottom-[3px] right-[3px] rounded-[7px] bg-[#e22b35] transition-all duration-300 ease-[cubic-bezier(0.22,1,0.36,1)] ${sizeConfig.box} ${isTouchActive ? "!w-[calc(100%-6px)]" : ""}`}
       />
       <span
         className={`relative z-10 transition-colors duration-300 ${
-          tone === "dark" ? "text-[#ffffff]" : "text-[#131314] group-hover/btn:text-[#ffffff] group-active/btn:text-[#ffffff]"
+          tone === "dark"
+            ? "text-[#ffffff]"
+            : `text-[#131314] group-hover/btn:text-[#ffffff] group-active/btn:text-[#ffffff] ${isTouchActive ? "!text-[#ffffff]" : ""}`
         }`}
       >
         {labelText ? (
@@ -170,7 +182,7 @@ export function BrandButton({
       </span>
       <span
         aria-hidden="true"
-        className={`pointer-events-none absolute top-[3px] bottom-[3px] z-10 flex items-center justify-center text-[#ffffff] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 ${sizeConfig.iconWrap}`}
+        className={`pointer-events-none absolute top-[3px] bottom-[3px] z-10 flex items-center justify-center text-[#ffffff] transition-transform duration-300 group-hover/btn:translate-x-0.5 group-hover/btn:-translate-y-0.5 group-active/btn:translate-x-0.5 group-active/btn:-translate-y-0.5 ${isTouchActive ? "translate-x-0.5 -translate-y-0.5" : ""} ${sizeConfig.iconWrap}`}
       >
         <PixelArrow className="w-3.5 h-3.5" />
       </span>
@@ -186,6 +198,7 @@ export function BrandButton({
           rel="noopener noreferrer"
           onMouseEnter={handleMouseEnter}
           onMouseLeave={handleMouseLeave}
+          onTouchStart={triggerTouchEffect}
           className={baseClass}
         >
           {inner}
@@ -197,6 +210,7 @@ export function BrandButton({
         href={href}
         onMouseEnter={handleMouseEnter}
         onMouseLeave={handleMouseLeave}
+        onTouchStart={triggerTouchEffect}
         className={baseClass}
       >
         {inner}
@@ -210,6 +224,7 @@ export function BrandButton({
       onClick={onClick}
       onMouseEnter={handleMouseEnter}
       onMouseLeave={handleMouseLeave}
+      onTouchStart={triggerTouchEffect}
       className={baseClass}
     >
       {inner}
