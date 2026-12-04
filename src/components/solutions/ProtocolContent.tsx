@@ -433,7 +433,11 @@ export function ProtocolContent() {
             as="h1"
             delay={0.08}
             stagger={0.1}
-            lines={["PROTOCOLS."]}
+            lines={[
+              <>
+                PROTOCOL <span className="text-[#E22B35]">STACK.</span>
+              </>,
+            ]}
             lineClassNames={["text-[#131314] dark:text-[#FFFFFF]"]}
             className="text-[36px] sm:text-[54px] lg:text-[68px] font-black leading-[0.96] tracking-[-0.03em]"
             style={{
