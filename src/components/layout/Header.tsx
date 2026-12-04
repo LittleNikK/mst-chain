@@ -136,17 +136,17 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "SARAL Protocol",
             description: "Streamlined enterprise deployment workflow",
-            href: "/#architecture",
+            href: "/protocol#saral",
           },
           {
             label: "WASMify",
             description: "WebAssembly runtime alongside EVM",
-            href: "/#architecture",
+            href: "/protocol#wasmify",
           },
           {
             label: "FortunX",
             description: "Non-custodial atomic swap settlement",
-            href: "/",
+            href: "/protocol#fortunx",
           },
         ],
       },
@@ -167,22 +167,22 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "BridgeKey",
             description: "Cross-chain asset & identity bridge",
-            href: "/",
+            href: "https://bridgekey.io/",
           },
           {
             label: "MST Buddy",
             description: "Developer & wallet companion",
-            href: "/",
+            href: "https://buddy.mstblockchain.com/",
           },
           {
             label: "ChainPay",
             description: "Merchant & enterprise settlement",
-            href: "/",
+            href: "https://chainpay.biz/",
           },
           {
             label: "ProofEasy",
             description: "Instant verifiable credentials",
-            href: "/",
+            href: "https://proofeasy.io/",
           },
         ],
       },
@@ -564,18 +564,35 @@ export function Header() {
                   <ul className="flex flex-col gap-3.5">
                     {col.items.map((item) => (
                       <li key={item.label}>
-                        <Link
-                          href={item.href}
-                          onClick={() => setOpenMenu(null)}
-                          className="group block"
-                        >
-                          <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
-                            {item.label}
-                          </div>
-                          <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
-                            {item.description}
-                          </p>
-                        </Link>
+                        {item.href.startsWith("http") ? (
+                          <a
+                            href={item.href}
+                            target="_blank"
+                            rel="noopener noreferrer"
+                            onClick={() => setOpenMenu(null)}
+                            className="group block"
+                          >
+                            <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
+                              {item.label}
+                            </div>
+                            <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
+                              {item.description}
+                            </p>
+                          </a>
+                        ) : (
+                          <Link
+                            href={item.href}
+                            onClick={() => setOpenMenu(null)}
+                            className="group block"
+                          >
+                            <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
+                              {item.label}
+                            </div>
+                            <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
+                              {item.description}
+                            </p>
+                          </Link>
+                        )}
                       </li>
                     ))}
                   </ul>
@@ -619,16 +636,29 @@ export function Header() {
                           <span className="text-[11px] font-medium uppercase tracking-wider text-[#e22b35]">
                             {col.heading}
                           </span>
-                          {col.items.map((item) => (
-                            <Link
-                              key={item.label}
-                              href={item.href}
-                              onClick={() => setMobileOpen(false)}
-                              className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                            >
-                              {item.label}
-                            </Link>
-                          ))}
+                          {col.items.map((item) =>
+                            item.href.startsWith("http") ? (
+                              <a
+                                key={item.label}
+                                href={item.href}
+                                target="_blank"
+                                rel="noopener noreferrer"
+                                onClick={() => setMobileOpen(false)}
+                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                              >
+                                {item.label}
+                              </a>
+                            ) : (
+                              <Link
+                                key={item.label}
+                                href={item.href}
+                                onClick={() => setMobileOpen(false)}
+                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                              >
+                                {item.label}
+                              </Link>
+                            )
+                          )}
                         </div>
                       ))}
                     </div>

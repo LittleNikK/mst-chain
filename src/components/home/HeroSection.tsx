@@ -720,7 +720,7 @@ export function HeroSection() {
 
             <div className="pointer-events-auto mt-6 sm:mt-8 flex flex-col sm:flex-row flex-wrap items-center justify-center gap-3 sm:gap-4 w-full sm:w-auto">
               <BrandButton
-                href="/enterprise#contact"
+                href="/contact"
                 tone="dark"
                 size="lg"
                 className="w-full max-w-[280px] sm:w-auto sm:max-w-none"
@@ -728,7 +728,8 @@ export function HeroSection() {
                 Talk to Our Team
               </BrandButton>
               <BrandButton
-                href="/developers"
+                href="https://build.mstblockchain.com/"
+                external
                 tone="light"
                 size="lg"
                 className="w-full max-w-[280px] sm:w-auto sm:max-w-none"
