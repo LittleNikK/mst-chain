@@ -69,13 +69,8 @@ function ScrambleFooterLink({
     setDisplayText(label);
   };
 
-  return (
-    <Link
-      href={href}
-      onMouseEnter={handleMouseEnter}
-      onMouseLeave={handleMouseLeave}
-      className="group inline-flex items-center gap-2 sm:gap-3 font-mono text-[12.5px] sm:text-[15px] leading-snug transition-colors duration-300"
-    >
+  const content = (
+    <>
       <span
         aria-hidden="true"
         className={`inline-block w-4 h-3 border-l border-b rounded-bl-[2px] -translate-y-[2px] transition-colors duration-300 ${
@@ -91,6 +86,35 @@ function ScrambleFooterLink({
       >
         {displayText}
       </span>
+    </>
+  );
+
+  const sharedClass =
+    "group inline-flex items-center gap-2 sm:gap-3 font-mono text-[12.5px] sm:text-[15px] leading-snug transition-colors duration-300";
+
+  if (href.startsWith("http")) {
+    return (
+      <a
+        href={href}
+        target="_blank"
+        rel="noopener noreferrer"
+        onMouseEnter={handleMouseEnter}
+        onMouseLeave={handleMouseLeave}
+        className={sharedClass}
+      >
+        {content}
+      </a>
+    );
+  }
+
+  return (
+    <Link
+      href={href}
+      onMouseEnter={handleMouseEnter}
+      onMouseLeave={handleMouseLeave}
+      className={sharedClass}
+    >
+      {content}
     </Link>
   );
 }
@@ -100,42 +124,45 @@ const FOOTER_COLUMNS = [
     heading: "Use Cases",
     links: [
       { label: "Payments", href: "/use-cases/payments" },
+      { label: "Enterprises", href: "/enterprise" },
+      { label: "Builders", href: "/builders" },
+      { label: "Communities", href: "/communities" },
       { label: "Tokenization", href: "/enterprise" },
       { label: "Digital Identity", href: "/enterprise" },
       { label: "Supply Chain", href: "/enterprise" },
-      { label: "Gaming", href: "/developers" },
     ],
   },
   {
     heading: "Build",
     links: [
-      { label: "Developer Hub", href: "/developer-core/developer-hub" },
-      { label: "Validators", href: "/validators" },
-      { label: "Documentation", href: "/developers" },
-      { label: "SARAL Protocol", href: "/developers" },
-      { label: "WASMify", href: "/developers" },
-      { label: "FortunX", href: "/developers" },
+      { label: "Developer Hub", href: "/developer-hub" },
+      { label: "Validators", href: "/validator" },
+      { label: "Documentation", href: "https://docs.mstblockchain.com/" },
+      { label: "Mainnet", href: "https://mstblockchain.com/portal/tokens-scan" },
+      { label: "SARAL Protocol", href: "/protocol#saral" },
+      { label: "WASMify", href: "/protocol#wasmify" },
+      { label: "FortunX", href: "/protocol#fortunx" },
     ],
   },
   {
     heading: "Ecosystem",
     links: [
-      { label: "BridgeKey", href: "/developers" },
-      { label: "MST Buddy", href: "/developers" },
-      { label: "ChainPay", href: "/enterprise" },
-      { label: "ProofEasy", href: "/enterprise" },
-      { label: "MST DAO", href: "/about" },
-      { label: "Ambassadors", href: "/about" },
-      { label: "Grants", href: "/developers" },
-      { label: "Events", href: "/news" },
+      { label: "BridgeKey", href: "https://bridgekey.io/" },
+      { label: "MST Buddy", href: "https://buddy.mstblockchain.com/" },
+      { label: "ChainPay", href: "https://chainpay.biz/" },
+      { label: "ProofEasy", href: "https://proofeasy.io/" },
+      { label: "MST DAO", href: "/mst-dao" },
+      { label: "Ambassadors", href: "/ambassador" },
+      { label: "Grants", href: "/grants" },
+      { label: "Events", href: "https://build.mstblockchain.com/" },
     ],
   },
   {
     heading: "About",
     links: [
-      { label: "About MST", href: "/about" },
-      { label: "Blog", href: "/news" },
-      { label: "Press", href: "/news" },
+      { label: "About MST", href: "/about-us" },
+      { label: "Blog", href: "/#news" },
+      { label: "Press", href: "/#news" },
       { label: "Contact", href: "/contact" },
     ],
   },
