@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import Image from "next/image";
+import Link from "next/link";
 import {
   ArrowLeft,
   ArrowRight,
@@ -13,15 +13,18 @@ import {
 } from "lucide-react";
 import { useTheme } from "@/components/theme/ThemeProvider";
 
-interface BlogPost {
-  id: number;
+export interface HomeBlogPost {
+  id: string | number;
   title: string;
   category: string;
   description: string;
   image: string;
+  /** Article URL — defaults to the blog index. */
+  href?: string;
 }
 
-const BLOGS: BlogPost[] = [
+/** Placeholder cards, shown only if the CMS returns no posts. */
+const BLOGS: HomeBlogPost[] = [
   {
     id: 1,
     title: "Scaling PoSA Past 4,000+ TPS",
@@ -88,7 +91,17 @@ const BLOGS: BlogPost[] = [
   },
 ];
 
-export function BlogSection() {
+function categoryIcon(category: string) {
+  const c = category.toLowerCase();
+  if (/news|community|event|partner|hackathon|buildathon/.test(c)) return Newspaper;
+  if (/develop|engineer|smart contract|docs|reference|technical/.test(c)) return Cpu;
+  if (/product|update|upgrade|report|roadmap/.test(c)) return Smartphone;
+  return ShieldCheck;
+}
+
+export function BlogSection({ posts }: { posts?: HomeBlogPost[] }) {
+  const blogs = posts && posts.length > 0 ? posts : BLOGS;
+  const blogCount = blogs.length;
   const { theme } = useTheme();
   const isLight = theme === "light";
   const sectionRef = useRef<HTMLElement>(null);
@@ -137,8 +150,8 @@ export function BlogSection() {
       track.style.transform = `translate3d(-${translateX.toFixed(2)}px, 0px, 0px)`;
 
       const nextIndex = Math.min(
-        BLOGS.length - 1,
-        Math.max(0, Math.round(progress * (BLOGS.length - 1)))
+        blogCount - 1,
+        Math.max(0, Math.round(progress * (blogCount - 1)))
       );
       if (nextIndex !== activeIndexRef.current) {
         activeIndexRef.current = nextIndex;
@@ -175,10 +188,10 @@ export function BlogSection() {
       window.removeEventListener("scroll", onScroll);
       window.removeEventListener("resize", updateLayout);
     };
-  }, []);
+  }, [blogCount]);
 
   const scrollToIndex = (index: number) => {
-    const clampedIndex = Math.min(BLOGS.length - 1, Math.max(0, index));
+    const clampedIndex = Math.min(blogCount - 1, Math.max(0, index));
     activeIndexRef.current = clampedIndex;
     setActiveIndex(clampedIndex);
 
@@ -190,7 +203,7 @@ export function BlogSection() {
 
     const sectionTop = section.getBoundingClientRect().top + window.scrollY;
     const targetProgress =
-      BLOGS.length > 1 ? clampedIndex / (BLOGS.length - 1) : 0;
+      blogCount > 1 ? clampedIndex / (blogCount - 1) : 0;
 
     window.scrollTo({
       top: sectionTop + targetProgress * totalScrollable,
@@ -248,20 +261,15 @@ export function BlogSection() {
               BLOG &amp; <span className="text-[#e22b35]">COMMUNITY</span>
             </h2>
 
-            <button
-              type="button"
-              onClick={() =>
-                scrollToIndex(
-                  activeIndex < BLOGS.length - 1 ? BLOGS.length - 1 : 0
-                )
-              }
+            <Link
+              href="/blogs"
               className="inline-flex cursor-pointer items-center gap-4 rounded-[12px] border border-[#E5E7EB] dark:border-transparent bg-white pl-5 pr-1.5 py-1.5 text-[14px] font-medium text-[#131314] dark:text-[#111] shadow-[0_2px_10px_rgba(15,23,42,0.06)] dark:shadow-none transition-opacity hover:opacity-90"
             >
               <span>View All</span>
               <span className="grid h-[38px] w-[38px] place-items-center rounded-[9px] bg-[#e52b3c] text-white">
                 <ArrowUpRight className="h-4 w-4" aria-hidden="true" />
               </span>
-            </button>
+            </Link>
           </div>
 
           {/* Horizontal Controls Row */}
@@ -305,24 +313,18 @@ export function BlogSection() {
                   ref={trackRef}
                   className="flex flex-nowrap gap-4 will-change-transform"
                 >
-                  {BLOGS.map((blog, index) => {
+                  {blogs.map((blog, index) => {
                     const isFocused = activeIndex === index;
-                    const CategoryIcon =
-                      blog.category === "News"
-                        ? Newspaper
-                        : blog.category === "Engineering Blog"
-                          ? Cpu
-                          : blog.category === "Product Blog"
-                            ? Smartphone
-                            : ShieldCheck;
+                    const CategoryIcon = categoryIcon(blog.category);
 
                     return (
                       <article
                         key={blog.id}
                         className="blog-card w-[250px] shrink-0 sm:w-[265px]"
                       >
-                        <div
-                          className={`group relative flex min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none ${
+                        <Link
+                          href={blog.href ?? "/blogs"}
+                          className={`group relative flex h-full min-h-[355px] flex-col overflow-hidden rounded-[18px] border bg-white dark:bg-[linear-gradient(155deg,#171a23_0%,#101218_100%)] p-4 transition-colors duration-300 hover:border-[#e52b3c]/45 shadow-[0_10px_30px_rgba(15,23,42,0.05)] dark:shadow-none focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${
                             isFocused
                               ? "border-[#D1D5DB] dark:border-[#464b59]"
                               : "border-[#EFEFEF] dark:border-[#2c303a]"
@@ -339,39 +341,32 @@ export function BlogSection() {
                           />
 
                           {/* Image visible on ALL cards */}
-                          <div className="relative z-10 h-[156px] w-full shrink-0 overflow-hidden rounded-[12px]">
-                            <Image
-                              src={blog.image}
-                              alt={blog.title}
-                              fill
-                              sizes="265px"
-                              className="object-cover transition-transform duration-500 group-hover:scale-105"
-                            />
+                          <div className="relative z-10 h-[134px] w-full shrink-0 overflow-hidden rounded-[12px] bg-[#131314]">
+                            {blog.image && (
+                              <img
+                                src={blog.image}
+                                alt=""
+                                loading="lazy"
+                                className="absolute inset-0 h-full w-full object-cover transition-transform duration-500 group-hover:scale-105"
+                              />
+                            )}
 
                             {/* Top-Left Category Icon Badge */}
                             <div className="absolute top-2.5 left-2.5 z-10 w-8 h-8 rounded-[8px] bg-[#131314]/85 backdrop-blur-md border border-white/10 text-white flex items-center justify-center">
                               <CategoryIcon className="w-4 h-4" strokeWidth={1.75} aria-hidden="true" />
                             </div>
-
-                            {/* Bottom gradient + Title */}
-                            <div
-                              className="absolute inset-x-0 bottom-0 px-3.5 pb-3 pt-12"
-                              style={{
-                                background:
-                                  "linear-gradient(to top, rgba(8,10,14,0.95) 15%, rgba(8,10,14,0.55) 65%, transparent 100%)",
-                              }}
-                            >
-                              <h3 className="m-0 text-[16px] font-medium leading-[1.28] text-white">
-                                {blog.title}
-                              </h3>
-                            </div>
                           </div>
 
+                          {/* Title */}
+                          <h3 className="relative z-10 m-0 mt-4 text-[15.5px] font-semibold leading-[1.32] text-[#131314] dark:text-white line-clamp-3 transition-colors duration-300 group-hover:text-white">
+                            {blog.title}
+                          </h3>
+
                           {/* Divider + Category & Description */}
-                          <div className="relative z-10 mt-auto pt-8 pb-2">
+                          <div className="relative z-10 mt-auto pt-5 pb-1">
                             <div className="mb-3 h-[1px] w-5 bg-[#131314] dark:bg-[#5e6470] transition-colors duration-300 group-hover:bg-white/45" />
 
-                            <p className="m-0 text-[12.5px] leading-[1.58] text-[#4B5563] dark:text-[#9ea2ac] transition-colors duration-300 group-hover:text-white/90">
+                            <p className="m-0 text-[12.5px] leading-[1.58] text-[#4B5563] dark:text-[#9ea2ac] line-clamp-3 transition-colors duration-300 group-hover:text-white/90">
                               <span className="font-medium text-[#131314] dark:text-[#d8dae0] transition-colors duration-300 group-hover:text-white">
                                 {blog.category}
                               </span>
@@ -379,7 +374,7 @@ export function BlogSection() {
                               {blog.description}
                             </p>
                           </div>
-                        </div>
+                        </Link>
                       </article>
                     );
                   })}
@@ -388,7 +383,7 @@ export function BlogSection() {
 
               {/* Bottom Right Pagination Bars */}
               <div className="mt-5 flex items-center justify-end gap-2.5">
-                {BLOGS.map((blog, index) => (
+                {blogs.map((blog, index) => (
                   <button
                     key={blog.id}
                     type="button"

@@ -154,14 +154,14 @@ const FOOTER_COLUMNS = [
       { label: "MST DAO", href: "/mst-dao" },
       { label: "Ambassadors", href: "/ambassador" },
       { label: "Grants", href: "/grants" },
-      { label: "Events", href: "https://build.mstblockchain.com/" },
+      { label: "Events", href: "/All-events" },
     ],
   },
   {
     heading: "About",
     links: [
       { label: "About MST", href: "/about-us" },
-      { label: "Blog", href: "/#news" },
+      { label: "Blog", href: "/blogs" },
       { label: "Press", href: "/#news" },
       { label: "Contact", href: "/contact" },
     ],

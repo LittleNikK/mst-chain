@@ -210,7 +210,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Events",
             description: "Summits, hackathons & fellowships",
-            href: "/",
+            href: "/All-events",
           },
         ],
       },
@@ -246,7 +246,7 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Blog",
             description: "Engineering notes & ecosystem releases",
-            href: "/",
+            href: "/blogs",
           },
           {
             label: "Press",
@@ -275,13 +275,18 @@ export function Header() {
   const sectionHasActiveRoute = (section: NavSection) => {
     if (pathname === "/") return false;
     if (section.label === "About") {
-      return pathname === "/about" || pathname.startsWith("/about-us");
+      return (
+        pathname === "/about" ||
+        pathname.startsWith("/about-us") ||
+        pathname.startsWith("/blogs")
+      );
     }
     if (section.label === "Ecosystem") {
       return (
         pathname === "/news" ||
         pathname.startsWith("/grants") ||
-        pathname.startsWith("/mst-dao")
+        pathname.startsWith("/mst-dao") ||
+        pathname.startsWith("/All-events")
       );
     }
     if (section.label === "Build") {
