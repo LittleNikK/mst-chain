@@ -45,17 +45,17 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Enterprises",
             description: "Production Layer-1 rails with predictable fees",
-            href: "/",
+            href: "/enterprise",
           },
           {
             label: "Builders",
             description: "EVM + WASMify smart contract infrastructure",
-            href: "/#architecture",
+            href: "/builders",
           },
           {
             label: "Communities",
             description: "Fractional validator ownership & governance",
-            href: "/",
+            href: "/communities",
           },
         ],
       },
