@@ -109,7 +109,7 @@ const FOOTER_COLUMNS = [
   {
     heading: "Build",
     links: [
-      { label: "Developer Hub", href: "/developers" },
+      { label: "Developer Hub", href: "/developer-core/developer-hub" },
       { label: "Validators", href: "/validators" },
       { label: "Documentation", href: "/developers" },
       { label: "SARAL Protocol", href: "/developers" },

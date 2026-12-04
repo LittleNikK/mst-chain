@@ -106,12 +106,12 @@ const NAV_SECTIONS: NavSection[] = [
           {
             label: "Developer Hub",
             description: "RPC endpoints, tooling, and quickstarts",
-            href: "/#architecture",
+            href: "/developer-hub",
           },
           {
             label: "Validators",
             description: "Fractional nodes & PoSA participation",
-            href: "/",
+            href: "/validator",
           },
           {
             label: "Documentation",
@@ -278,7 +278,11 @@ export function Header() {
       return pathname === "/news";
     }
     if (section.label === "Build") {
-      return pathname.startsWith("/developers") || pathname.startsWith("/validators");
+      return (
+        pathname.startsWith("/developers") ||
+        pathname.startsWith("/developer-hub") ||
+        pathname.startsWith("/validator")
+      );
     }
     if (section.label === "Solution") {
       return pathname.startsWith("/enterprise");
