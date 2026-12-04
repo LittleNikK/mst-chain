@@ -243,7 +243,7 @@ function DirectoryCard({ event, gradient }: { event: EventView; gradient: string
   return (
     <Link
       href={event.href}
-      className={`group relative h-[280px] sm:h-[310px] rounded-[22px] border border-white/15 p-5 flex flex-col justify-between overflow-hidden text-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-[1.02] hover:border-white/35 bg-gradient-to-br ${gradient}`}
+      className={`group relative h-[214px] sm:h-[310px] rounded-[20px] sm:rounded-[22px] border border-white/15 p-4 sm:p-5 flex flex-col justify-between overflow-hidden text-white shadow-[0_20px_50px_rgba(15,23,42,0.18)] dark:shadow-[0_20px_50px_rgba(0,0,0,0.45)] transition-transform duration-300 hover:scale-[1.02] hover:border-white/35 bg-gradient-to-br ${gradient}`}
     >
       {event.cardImage && (
         <>
@@ -261,12 +261,12 @@ function DirectoryCard({ event, gradient }: { event: EventView; gradient: string
       )}
 
       <div className="relative flex-1 flex items-center justify-center">
-        <div className="w-20 h-20 rounded-[20px] bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
-          <Icon className="w-10 h-10 text-white" />
+        <div className="w-14 h-14 rounded-[16px] sm:w-20 sm:h-20 sm:rounded-[20px] bg-white/15 backdrop-blur-md border border-white/25 flex items-center justify-center shadow-lg transition-transform duration-500 group-hover:scale-110 group-hover:-rotate-3">
+          <Icon className="w-7 h-7 sm:w-10 sm:h-10 text-white" />
         </div>
       </div>
 
-      <div className="relative flex flex-col gap-2.5">
+      <div className="relative flex flex-col gap-2 sm:gap-2.5">
         <div>
           <span className="block text-[11px] font-medium text-white/75">
             {event.label} · {event.dateLabel}

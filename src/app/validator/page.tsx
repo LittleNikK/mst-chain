@@ -501,9 +501,9 @@ export default function ValidatorPage() {
                       0{idx + 1}
                     </span>
                   </div>
-                  <div className="mt-1.5 flex items-baseline gap-2.5">
+                  <div className="mt-1.5 flex flex-wrap items-baseline gap-x-2.5 gap-y-0.5">
                     <span
-                      className="text-[22px] sm:text-[26px] font-black tracking-[-0.02em] text-[#131314] dark:text-white"
+                      className="whitespace-nowrap text-[22px] sm:text-[26px] font-black tracking-[-0.02em] text-[#131314] dark:text-white"
                       style={{ fontFamily: DISPLAY_FONT }}
                     >
                       {spec.value}

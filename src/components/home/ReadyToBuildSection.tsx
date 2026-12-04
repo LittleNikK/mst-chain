@@ -56,7 +56,27 @@ function buildMosaicBoxes(): BoxCell[] {
 const MOSAIC_BOXES = buildMosaicBoxes();
 const ACTIVE_BOX_COUNT = MOSAIC_BOXES.filter((b) => b.isMosaic).length;
 
-export function ReadyToBuildSection() {
+type Cta = { label: string; href: string };
+
+interface ReadyToBuildSectionProps {
+  headingTop?: string;
+  headingBottom?: string;
+  description?: string;
+  primaryCta?: Cta | null;
+  secondaryCta?: Cta | null;
+  ariaLabel?: string;
+  className?: string;
+}
+
+export function ReadyToBuildSection({
+  headingTop = "Ready to build",
+  headingBottom = "what’s next?",
+  description = "Tell us what you want to run on MST, and our team will show you how. EVM-compatible, fast finality, and predictable fees.",
+  primaryCta = { label: "Start Building", href: "/developers" },
+  secondaryCta = { label: "Talk to Our Team", href: "/enterprise#contact" },
+  ariaLabel = "Ready to build on MST Chain",
+  className = "",
+}: ReadyToBuildSectionProps = {}) {
   const sectionRef = useRef<HTMLElement>(null);
   const cardRef = useRef<HTMLDivElement>(null);
   const boxRefs = useRef<(HTMLDivElement | null)[]>([]);
@@ -181,8 +201,8 @@ export function ReadyToBuildSection() {
   return (
     <section
       ref={sectionRef}
-      aria-label="Ready to build on MST Chain"
-      className="relative z-[35] w-full bg-[#EFEFEE] dark:bg-[#000000] pt-6 pb-10 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16 overflow-x-clip"
+      aria-label={ariaLabel}
+      className={`relative z-[35] w-full bg-[#EFEFEE] dark:bg-[#000000] pt-6 pb-10 sm:pt-8 sm:pb-14 lg:pt-8 lg:pb-16 overflow-x-clip ${className}`}
     >
       {/* Subtle Ambient Crimson Halo Behind Card in Light Mode */}
       <div
@@ -264,34 +284,39 @@ export function ReadyToBuildSection() {
                   'Aeonik, var(--font-geist-sans), GeistSans, "GeistSans Fallback", sans-serif',
               }}
             >
-              <span className="block font-black">Ready to build</span>
+              <span className="block font-black">{headingTop}</span>
               <span className="block font-normal text-[#FFFFFF]/95">
-                what&apos;s next?
+                {headingBottom}
               </span>
             </h2>
 
             <p className="mt-3 sm:mt-4 max-w-[460px] text-[13.5px] sm:text-[15px] leading-[1.55] text-[#FFFFFF]/85">
-              Tell us what you want to run on MST, and our team will show you
-              how. EVM-compatible, fast finality, and predictable fees.
+              {description}
             </p>
 
             <div className="mt-6 sm:mt-7 flex flex-col sm:flex-row flex-wrap items-stretch sm:items-center gap-3 sm:gap-3.5">
-              <BrandButton
-                href="/developers"
-                tone="light"
-                size="default"
-                className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
-              >
-                Start Building
-              </BrandButton>
-              <BrandButton
-                href="/enterprise#contact"
-                tone="dark"
-                size="default"
-                className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
-              >
-                Talk to Our Team
-              </BrandButton>
+              {primaryCta && (
+                <BrandButton
+                  href={primaryCta.href}
+                  external={primaryCta.href.startsWith("http")}
+                  tone="light"
+                  size="default"
+                  className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
+                >
+                  {primaryCta.label}
+                </BrandButton>
+              )}
+              {secondaryCta && (
+                <BrandButton
+                  href={secondaryCta.href}
+                  external={secondaryCta.href.startsWith("http")}
+                  tone="dark"
+                  size="default"
+                  className="w-full max-w-[260px] sm:w-auto sm:max-w-none"
+                >
+                  {secondaryCta.label}
+                </BrandButton>
+              )}
             </div>
           </div>
         </div>

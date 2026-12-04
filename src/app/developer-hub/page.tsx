@@ -1005,17 +1005,17 @@ function EverythingToBuildSection() {
         </div>
 
         {/* Controls */}
-        <div className="mt-7 flex items-center justify-center gap-5 sm:mt-9">
+        <div className="mt-7 flex items-center justify-center gap-3 sm:mt-9 sm:gap-5">
           <button
             type="button"
             onClick={() => go(current - 1)}
-            className="inline-flex h-[40px] items-center gap-3 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
+            className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
           >
             <ChevronLeft className="h-3.5 w-3.5" />
             Previous
           </button>
 
-          <div className="flex items-center gap-[7px]" aria-hidden="true">
+          <div className="flex min-w-0 items-center gap-[5px] sm:gap-[7px]" aria-hidden="true">
             {TOOLKIT_CARDS.map((card, i) => (
               <button
                 key={card.id}
@@ -1033,7 +1033,7 @@ function EverythingToBuildSection() {
           <button
             type="button"
             onClick={() => go(current + 1)}
-            className="inline-flex h-[40px] items-center gap-3 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
+            className="inline-flex h-[40px] shrink-0 items-center gap-2 rounded-full border border-[#131314]/18 dark:border-white/20 bg-white dark:bg-[#07080b] px-3.5 sm:gap-3 sm:px-5 font-mono text-[12.5px] font-bold text-[#131314] dark:text-white transition-colors hover:border-[#e22b35] cursor-pointer"
           >
             Next
             <ChevronRight className="h-3.5 w-3.5" />
@@ -1145,8 +1145,94 @@ function MainnetTestnetSection() {
           </div>
         </div>
 
+        {/* Phones: one card per network so nothing hides behind a sideways scroll */}
+        <div className="mt-10 grid gap-4 md:hidden">
+          {([
+            {
+              net: "mainnet",
+              label: "Mainnet",
+              chainId: "4646",
+              rpc: "https://mariorpc.mstblockchain.com",
+              currency: "MSTC",
+              explorer: { href: "https://mstscan.com", text: "mstscan.com" },
+              faucet: null,
+            },
+            {
+              net: "testnet",
+              label: "Testnet",
+              chainId: "91562037",
+              rpc: "https://testnetrpc.mstblockchain.com",
+              currency: "tMSTC",
+              explorer: { href: "https://testnet.mstscan.com", text: "testnet.mstscan.com" },
+              faucet: { href: "https://faucet.mstblockchain.com", text: "faucet.mstblockchain.com" },
+            },
+          ] as const).map((n) => (
+            <div
+              key={n.net}
+              className="overflow-hidden rounded-[14px] border border-[#131314]/12 dark:border-white/10 bg-white dark:bg-[#07080c] shadow-[0_8px_30px_rgba(15,23,42,0.05)] dark:shadow-none"
+            >
+              <div
+                className={`border-b border-[#131314]/10 dark:border-white/[0.08] bg-[#F8F9FA] dark:bg-[#0b0d12] px-5 py-3 font-mono text-[11px] font-semibold uppercase tracking-[0.1em] ${n.net === "testnet" ? "text-[#e22b35]" : "text-[#131314] dark:text-white"}`}
+              >
+                {n.label}
+              </div>
+              <dl className="divide-y divide-[#131314]/10 dark:divide-white/[0.07] font-mono text-[12.5px]">
+                <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+                  <dt className="text-[#6B7280] dark:text-white/50">Chain ID</dt>
+                  <dd className="font-medium text-[#131314] dark:text-white">{n.chainId}</dd>
+                </div>
+                <div className="px-5 py-3.5">
+                  <dt className="text-[#6B7280] dark:text-white/50">RPC URL</dt>
+                  <dd className="mt-1.5 flex items-center justify-between gap-3 text-[#131314] dark:text-white">
+                    <span className="min-w-0 break-all">{n.rpc}</span>
+                    <button
+                      type="button"
+                      onClick={() => handleCopyRpc(n.net, n.rpc)}
+                      aria-label={`Copy ${n.label} RPC URL`}
+                      className="inline-flex h-9 w-9 shrink-0 items-center justify-center rounded-[6px] border border-[#131314]/10 dark:border-white/10 text-[#6B7280] dark:text-white/55 transition-colors hover:text-[#131314] dark:hover:text-white cursor-pointer"
+                    >
+                      {copiedRpc === n.net ? (
+                        <Check className="h-3.5 w-3.5 text-[#16A34A] dark:text-[#22c55e]" />
+                      ) : (
+                        <Copy className="h-3.5 w-3.5" />
+                      )}
+                    </button>
+                  </dd>
+                </div>
+                <div className="flex items-center justify-between gap-4 px-5 py-3.5">
+                  <dt className="text-[#6B7280] dark:text-white/50">Currency</dt>
+                  <dd className="text-[#131314] dark:text-white">{n.currency}</dd>
+                </div>
+                {[
+                  { term: "Explorer", link: n.explorer },
+                  { term: "Faucet", link: n.faucet },
+                ].map(({ term, link }) => (
+                  <div key={term} className="flex items-center justify-between gap-4 px-5 py-3.5">
+                    <dt className="text-[#6B7280] dark:text-white/50">{term}</dt>
+                    <dd className="min-w-0 text-right">
+                      {link ? (
+                        <a
+                          href={link.href}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="inline-flex items-center gap-1.5 break-all text-[#131314] dark:text-white transition-colors hover:text-[#e22b35]"
+                        >
+                          <span>{link.text}</span>
+                          <ArrowUpRight className="h-3.5 w-3.5 shrink-0 text-[#6B7280] dark:text-white/60" />
+                        </a>
+                      ) : (
+                        <span className="text-[#9CA3AF] dark:text-white/40">—</span>
+                      )}
+                    </dd>
+                  </div>
+                ))}
+              </dl>
+            </div>
+          ))}
+        </div>
+
         {/* Comparison Table Card */}
-        <div className="mt-10 overflow-hidden rounded-[14px] border border-[#131314]/12 dark:border-white/10 bg-white dark:bg-[#07080c] shadow-[0_8px_30px_rgba(15,23,42,0.05)] dark:shadow-none">
+        <div className="mt-10 hidden md:block overflow-hidden rounded-[14px] border border-[#131314]/12 dark:border-white/10 bg-white dark:bg-[#07080c] shadow-[0_8px_30px_rgba(15,23,42,0.05)] dark:shadow-none">
           <div className="overflow-x-auto">
             <table className="w-full min-w-[680px] border-collapse text-left">
               <thead>
@@ -1589,8 +1675,8 @@ export default function DeveloperHubPage() {
             </div>
 
             {/* Matrix Footer Legend */}
-            <div className="mt-3 flex items-center justify-between gap-4 font-mono text-[9.5px] sm:text-[10px] text-[#6B7280] dark:text-white/40">
-              <div className="flex items-center gap-5 sm:gap-8">
+            <div className="mt-3 flex flex-wrap items-center justify-between gap-x-4 gap-y-2 font-mono text-[9.5px] sm:text-[10px] text-[#6B7280] dark:text-white/40">
+              <div className="flex items-center gap-3 min-[400px]:gap-5 sm:gap-8">
                 <span>Jan</span>
                 <span>Mar</span>
                 <span>May</span>

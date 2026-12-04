@@ -28,7 +28,7 @@ export function SegmentedTabs<T extends string>({
     <div
       role="tablist"
       aria-label={ariaLabel}
-      className={`inline-flex items-center rounded-full border p-1 whitespace-nowrap bg-white border-[#131314]/12 dark:bg-[#0B0D12] dark:border-white/12 ${className}`}
+      className={`inline-flex max-w-full items-center rounded-full border p-1 whitespace-nowrap bg-white border-[#131314]/12 dark:bg-[#0B0D12] dark:border-white/12 ${className}`}
     >
       {options.map((opt) => {
         const active = opt.value === value;
@@ -39,7 +39,7 @@ export function SegmentedTabs<T extends string>({
             role="tab"
             aria-selected={active}
             onClick={() => onChange(opt.value)}
-            className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${
+            className={`inline-flex items-center gap-1.5 rounded-full px-2.5 py-1.5 text-[11.5px] min-[380px]:px-3.5 min-[380px]:text-[12px] font-semibold transition-colors cursor-pointer whitespace-nowrap focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-[#e22b35] ${
               active
                 ? "bg-[#e22b35] text-white shadow-xs"
                 : "text-[#6B7280] hover:text-[#131314] dark:text-[#9AA3A6] dark:hover:text-white"

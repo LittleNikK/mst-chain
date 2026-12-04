@@ -2,6 +2,9 @@
 
 import React, { useEffect, useRef, useState } from "react";
 import Link from "next/link";
+import { LIVE_USE_CASES, useCaseHref } from "@/app/usecases/_lib/catalog";
+
+const FOOTER_USE_CASES = ["payments", "tokenization", "digital-asset-exchange", "insurance-automation", "carbon-credit", "charity-donation", "digital-identity"];
 
 const SCRAMBLE_CHARS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789#$%&*+/<=>?@";
 
@@ -119,18 +122,25 @@ function ScrambleFooterLink({
   );
 }
 
-const FOOTER_COLUMNS = [
+type FooterColumn = {
+  heading: string;
+  links: { label: string; href: string }[];
+  /** Spans two grid tracks and flows its links into two columns. */
+  wide?: boolean;
+};
+
+const FOOTER_COLUMNS: FooterColumn[] = [
   {
-    heading: "Use Cases",
+    heading: "Solutions",
     links: [
-      { label: "Payments", href: "/use-cases/payments" },
       { label: "Enterprises", href: "/enterprise" },
       { label: "Builders", href: "/builders" },
       { label: "Communities", href: "/communities" },
-      { label: "Tokenization", href: "/enterprise" },
-      { label: "Digital Identity", href: "/enterprise" },
-      { label: "Supply Chain", href: "/enterprise" },
     ],
+  },
+  {
+    heading: "Use Cases",
+    links: LIVE_USE_CASES.filter((u) => FOOTER_USE_CASES.includes(u.slug)).map((u) => ({ label: u.shortLabel, href: useCaseHref(u.slug) })),
   },
   {
     heading: "Build",
@@ -178,13 +188,33 @@ export function Footer() {
     <footer className="relative z-50 bg-[#EFEFEE] dark:bg-[#000000] pt-8 sm:pt-12 pb-0 overflow-hidden border-t border-transparent dark:border-white/10">
       <div className="editorial-container">
         {/* 4 Blueprint Columns with Monospace Slash Headings & └─ Tree Links */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8 lg:pl-10 xl:pl-14">
+        <div
+          className={`grid grid-flow-row-dense grid-cols-2 ${
+            FOOTER_COLUMNS.some((c) => c.wide)
+              ? "lg:grid-cols-4 xl:grid-cols-6"
+              : "md:grid-cols-3 lg:grid-cols-5"
+          } gap-x-3 sm:gap-x-8 gap-y-8 sm:gap-y-10 pt-4 sm:pt-8 pb-8 lg:pl-10 xl:pl-14`}
+        >
           {FOOTER_COLUMNS.map((col) => (
-            <div key={col.heading} className="flex flex-col gap-5">
+            <div
+              key={col.heading}
+              className={`flex flex-col gap-5 ${col.wide ? "col-span-2" : ""}`}
+            >
               <h3 className="font-mono text-[14px] font-semibold uppercase tracking-[0.1em] text-[#131314] dark:text-[#ffffff]">
                 {col.heading}/
               </h3>
-              <ul className="flex flex-col gap-3">
+              <ul
+                style={
+                  col.wide
+                    ? { gridTemplateRows: `repeat(${Math.ceil(col.links.length / 2)}, auto)` }
+                    : undefined
+                }
+                className={
+                  col.wide
+                    ? "grid grid-flow-col grid-cols-2 gap-x-3 sm:gap-x-8 gap-y-3"
+                    : "flex flex-col gap-3"
+                }
+              >
                 {col.links.map((item) => (
                   <li key={item.label}>
                     <ScrambleFooterLink href={item.href} label={item.label} />

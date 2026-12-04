@@ -6,6 +6,12 @@ import { usePathname } from "next/navigation";
 import { Menu, X, ArrowUpRight, Sun, Moon } from "lucide-react";
 import { BrandButton } from "@/components/ui/Button";
 import { useTheme } from "@/components/theme/ThemeProvider";
+import {
+  USE_CASE_GROUPS,
+  USECASES_BASE_PATH,
+  useCaseHref,
+  useCasesInGroup,
+} from "@/app/usecases/_lib/catalog";
 
 type MegaLink = {
   label: string;
@@ -17,6 +23,8 @@ type MegaLink = {
 type MegaColumn = {
   heading: string;
   items: MegaLink[];
+  /** Long lists (use cases) render tighter so the panel stays short. */
+  compact?: boolean;
 };
 
 type NavSection = {
@@ -60,36 +68,15 @@ const NAV_SECTIONS: NavSection[] = [
           },
         ],
       },
-      {
-        heading: "Use cases",
-        items: [
-          {
-            label: "Payments",
-            description: "Fast finality settlement at low cost",
-            href: "/use-cases/payments",
-          },
-          {
-            label: "Tokenization",
-            description: "Real estate & real-world asset issuance",
-            href: "/",
-          },
-          {
-            label: "Digital Identity",
-            description: "Sub-2s QR on-chain certificate verification",
-            href: "/",
-          },
-          {
-            label: "Supply Chain",
-            description: "End-to-end provenance and audit trails",
-            href: "/",
-          },
-          {
-            label: "Gaming",
-            description: "High-throughput in-game assets & ticketing",
-            href: "/",
-          },
-        ],
-      },
+      ...USE_CASE_GROUPS.map((group) => ({
+        heading: group.heading,
+        compact: true,
+        items: useCasesInGroup(group.id).map((u) => ({
+          label: u.label,
+          description: u.summary,
+          href: useCaseHref(u.slug),
+        })),
+      })).filter((col) => col.items.length > 0),
     ],
   },
   {
@@ -293,7 +280,12 @@ export function Header() {
       );
     }
     if (section.label === "Solution") {
-      return pathname.startsWith("/enterprise");
+      return (
+        pathname.startsWith("/enterprise") ||
+        pathname.startsWith("/builders") ||
+        pathname.startsWith("/communities") ||
+        pathname.startsWith(USECASES_BASE_PATH)
+      );
     }
     return false;
   };
@@ -528,7 +520,7 @@ export function Header() {
             <Link
               href={activeSection.featured.href}
               onClick={() => setOpenMenu(null)}
-              className="group col-span-4 relative min-h-[300px] border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6"
+              className={`group relative min-h-[300px] ${activeSection.columns.length === 3 ? "col-span-3" : "col-span-4"} border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6`}
             >
               <img
                 src={activeSection.featured.image}
@@ -554,22 +546,52 @@ export function Header() {
 
             {/* Right-Hand Hairline-Divided Navigation Columns */}
             <div
-              className={`col-span-8 grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
+              className={`${activeSection.columns.length === 3 ? "col-span-9" : "col-span-8"} grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
                 activeSection.columns.length === 3
                   ? "grid-cols-3"
                   : "grid-cols-2"
               }`}
             >
               {activeSection.columns.map((col) => (
-                <div key={col.heading} className="p-7 flex flex-col gap-5">
+                <div
+                  key={col.heading}
+                  className={`flex flex-col ${activeSection.columns.length === 3 ? "p-6 gap-4" : "p-7 gap-5"}`}
+                >
                   <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#6B7280] dark:text-[#c6cccd]">
                     {col.heading}
                   </span>
 
-                  <ul className="flex flex-col gap-3.5">
+                  <ul className={`flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`}>
                     {col.items.map((item) => {
                       const isExternal =
                         item.external || item.href.startsWith("http");
+                      const isCurrent = !isExternal && pathname === item.href;
+                      const body = (
+                        <>
+                          <div
+                            className={`font-medium transition-all duration-150 group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] ${
+                              col.compact
+                                ? "text-[14px] leading-[1.3] group-hover:font-semibold"
+                                : "text-[15px] group-hover:text-[17px] group-hover:font-bold"
+                            } ${
+                              isCurrent
+                                ? "text-[#e22b35] dark:text-[#ffffff] font-semibold"
+                                : "text-[#131314] dark:text-[#e5e7eb]"
+                            }`}
+                          >
+                            {item.label}
+                          </div>
+                          <p
+                            className={`text-[#6B7280] dark:text-[#c6cccd]/80 leading-snug ${
+                              col.compact
+                                ? "text-[11.5px] mt-px truncate"
+                                : "text-[12px] mt-0.5"
+                            }`}
+                          >
+                            {item.description}
+                          </p>
+                        </>
+                      );
                       return (
                         <li key={item.label}>
                           {isExternal ? (
@@ -580,25 +602,16 @@ export function Header() {
                               onClick={() => setOpenMenu(null)}
                               className="group block"
                             >
-                              <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
-                                {item.label}
-                              </div>
-                              <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
-                                {item.description}
-                              </p>
+                              {body}
                             </a>
                           ) : (
                             <Link
                               href={item.href}
                               onClick={() => setOpenMenu(null)}
+                              aria-current={isCurrent ? "page" : undefined}
                               className="group block"
                             >
-                              <div className="text-[15px] font-medium text-[#131314] dark:text-[#e5e7eb] group-hover:text-[17px] group-hover:font-bold group-hover:text-[#e22b35] dark:group-hover:text-[#ffffff] transition-all duration-150">
-                                {item.label}
-                              </div>
-                              <p className="text-[12px] text-[#6B7280] dark:text-[#c6cccd]/80 mt-0.5 leading-snug">
-                                {item.description}
-                              </p>
+                              {body}
                             </Link>
                           )}
                         </li>
@@ -645,29 +658,42 @@ export function Header() {
                           <span className="text-[11px] font-medium uppercase tracking-wider text-[#e22b35]">
                             {col.heading}
                           </span>
-                          {col.items.map((item) =>
-                            item.external || item.href.startsWith("http") ? (
-                              <a
-                                key={item.label}
-                                href={item.href}
-                                target="_blank"
-                                rel="noopener noreferrer"
-                                onClick={() => setMobileOpen(false)}
-                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                              >
-                                {item.label}
-                              </a>
-                            ) : (
-                              <Link
-                                key={item.label}
-                                href={item.href}
-                                onClick={() => setMobileOpen(false)}
-                                className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
-                              >
-                                {item.label}
-                              </Link>
-                            )
-                          )}
+                          <div
+                            className={
+                              col.compact
+                                ? "grid grid-cols-1 min-[400px]:grid-cols-2 gap-x-4"
+                                : "flex flex-col"
+                            }
+                          >
+                            {col.items.map((item) =>
+                              item.external || item.href.startsWith("http") ? (
+                                <a
+                                  key={item.label}
+                                  href={item.href}
+                                  target="_blank"
+                                  rel="noopener noreferrer"
+                                  onClick={() => setMobileOpen(false)}
+                                  className="py-1 text-[14px] text-[#4B5563] dark:text-[#c6cccd] hover:text-[#131314] dark:hover:text-[#ffffff]"
+                                >
+                                  {item.label}
+                                </a>
+                              ) : (
+                                <Link
+                                  key={item.label}
+                                  href={item.href}
+                                  onClick={() => setMobileOpen(false)}
+                                  aria-current={pathname === item.href ? "page" : undefined}
+                                  className={`py-1 text-[14px] hover:text-[#131314] dark:hover:text-[#ffffff] ${
+                                    pathname === item.href
+                                      ? "font-semibold text-[#e22b35] dark:text-[#ffffff]"
+                                      : "text-[#4B5563] dark:text-[#c6cccd]"
+                                  }`}
+                                >
+                                  {item.label}
+                                </Link>
+                              )
+                            )}
+                          </div>
                         </div>
                       ))}
                     </div>
