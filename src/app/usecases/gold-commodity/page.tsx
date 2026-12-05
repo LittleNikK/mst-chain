@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
@@ -835,6 +836,7 @@ export default function GoldCommodityPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <CommodityHeroSection isLight={isLight} />
       <CommodityIntroSection isLight={isLight} />
       <ProblemAndSolutionSection />

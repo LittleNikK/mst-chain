@@ -1,3 +1,4 @@
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import type { Metadata } from "next";
 import { getEvents } from "./_lib/cms";
 import { toCardData } from "./_lib/format";
@@ -25,6 +26,7 @@ export default async function AllEventsPage() {
 
   return (
     <main className="flex-1 overflow-x-clip pt-[68px] sm:pt-[72px] bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5]">
+      <SectionReveal />
       <EventsHero shippedCount={shippedCount} />
       <EventTracks corporateImage={corporateImage} universityImage={universityImage} />
       <FeaturedEvents events={events} />

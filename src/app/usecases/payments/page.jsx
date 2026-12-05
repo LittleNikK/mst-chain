@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { BrandButton } from "@/components/ui/Button";
@@ -1110,6 +1111,7 @@ export default function PaymentsPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <section className="relative flex flex-col justify-between min-h-[640px] sm:min-h-screen bg-[#E6E7E9] dark:bg-[#000000] text-[#131314] dark:text-white overflow-hidden pt-24 sm:pt-32">
         <HalftoneCrimsonWave isLight={isLight} />
 

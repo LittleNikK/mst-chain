@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -1051,6 +1052,7 @@ export default function NftTicketingPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <TicketingHeroSection isLight={isLight} />
       <TicketInspectorSection isLight={isLight} />
       <ComparisonSection />

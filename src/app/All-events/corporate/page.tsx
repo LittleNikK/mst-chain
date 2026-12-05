@@ -1,3 +1,4 @@
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import type { Metadata } from "next";
 import { getEvents, getEventsPageConfig } from "../_lib/cms";
 import { CategoryEventsView } from "../_components/CategoryEventsView";
@@ -22,6 +23,7 @@ export default async function CorporateEventsPage() {
 
   return (
     <main className="flex-1 overflow-x-clip pt-[68px] sm:pt-[72px] bg-[#FFFFFF] dark:bg-[#000000]">
+      <SectionReveal />
       <CategoryEventsView
         events={events.map(toCardData)}
         heroLabel="Corporate Events"

@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef } from "react";
 import {
@@ -631,6 +632,7 @@ export default function SupplyChainPage() {
 
     return (
         <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+          <SectionReveal />
             <SupplyChainHero isLight={isLight} />
             <SupplyBentoSection isLight={isLight} />
             <BlindSpotsVsMstSection />

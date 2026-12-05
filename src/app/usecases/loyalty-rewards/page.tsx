@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { ArrowRight, Check, ShieldAlert, ShieldCheck, X } from "lucide-react";
@@ -1249,6 +1250,7 @@ export default function LoyaltyRewardsPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <LoyaltyHeroSection isLight={isLight} />
       <LoyaltyOverviewSection isLight={isLight} />
       <ComparisonSection />

@@ -164,7 +164,6 @@ const FOOTER_COLUMNS: FooterColumn[] = [
       { label: "MST DAO", href: "/mst-dao" },
       { label: "Ambassadors", href: "/ambassador" },
       { label: "Grants", href: "/grants" },
-      { label: "Events", href: "/All-events" },
     ],
   },
   {
@@ -172,6 +171,7 @@ const FOOTER_COLUMNS: FooterColumn[] = [
     links: [
       { label: "About MST", href: "/about-us" },
       { label: "Blog", href: "/blogs" },
+      { label: "Events", href: "/All-events" },
       { label: "Contact", href: "/contact" },
     ],
   },

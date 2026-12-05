@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { ShieldAlert, ShieldCheck } from "lucide-react";
@@ -897,6 +898,7 @@ export default function FreelanceMarketplacePage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <FreelanceHeroSection isLight={isLight} />
       <MarketplaceIntroSection isLight={isLight} />
       <ProblemAndSolutionSection />

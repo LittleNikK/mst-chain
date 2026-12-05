@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React from "react";
 import { ArrowRight, ArrowUpRight, CheckCircle2 } from "lucide-react";
@@ -208,6 +209,7 @@ export default function GrantsPage() {
 
   return (
     <main className="w-full min-h-screen bg-[#E6E7E9] dark:bg-[#000000] text-[#131314] dark:text-[#FFFFFF]">
+      <SectionReveal />
       {/* ============================================================
           HERO SECTION (BENTO)
           ============================================================ */}

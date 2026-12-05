@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -631,6 +632,7 @@ export default function InsuranceAutomationPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#F7F8FA] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <InsuranceHeroSection isLight={isLight} />
       <OverviewAndPillarsSection isLight={isLight} />
       <ProblemAndSolutionSection isLight={isLight} />

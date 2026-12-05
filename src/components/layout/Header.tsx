@@ -25,6 +25,8 @@ type MegaColumn = {
   items: MegaLink[];
   /** Long lists (use cases) render tighter so the panel stays short. */
   compact?: boolean;
+  /** Spans two column slots and scrolls inside the panel's fixed height. */
+  scroll?: boolean;
 };
 
 type NavSection = {
@@ -68,15 +70,16 @@ const NAV_SECTIONS: NavSection[] = [
           },
         ],
       },
-      ...USE_CASE_GROUPS.map((group) => ({
-        heading: group.heading,
+      {
+        heading: "Use Cases",
         compact: true,
-        items: useCasesInGroup(group.id).map((u) => ({
+        scroll: true,
+        items: USE_CASE_GROUPS.flatMap((group) => useCasesInGroup(group.id)).map((u) => ({
           label: u.label,
           description: u.summary,
           href: useCaseHref(u.slug),
         })),
-      })).filter((col) => col.items.length > 0),
+      },
     ],
   },
   {
@@ -361,6 +364,9 @@ export function Header() {
     NAV_SECTIONS.find((s) => s.label === (openMenu ?? lastMenu)) ?? NAV_SECTIONS[0];
   const isMenuOpen = openMenu !== null;
 
+  // Column slots in the panel; a scrolling column takes two.
+  const slots = activeSection.columns.reduce((n, c) => n + (c.scroll ? 2 : 1), 0);
+
   return (
     <>
     <header
@@ -520,7 +526,7 @@ export function Header() {
             <Link
               href={activeSection.featured.href}
               onClick={() => setOpenMenu(null)}
-              className={`group relative min-h-[300px] ${activeSection.columns.length === 3 ? "col-span-3" : "col-span-4"} border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6`}
+              className={`group relative min-h-[300px] ${slots === 3 ? "col-span-3" : "col-span-4"} border-r border-[#131314]/10 dark:border-white/15 overflow-hidden flex flex-col justify-end p-6`}
             >
               <img
                 src={activeSection.featured.image}
@@ -546,8 +552,8 @@ export function Header() {
 
             {/* Right-Hand Hairline-Divided Navigation Columns */}
             <div
-              className={`${activeSection.columns.length === 3 ? "col-span-9" : "col-span-8"} grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
-                activeSection.columns.length === 3
+              className={`${slots === 3 ? "col-span-9" : "col-span-8"} grid divide-x divide-[#131314]/10 dark:divide-white/15 ${
+                slots === 3
                   ? "grid-cols-3"
                   : "grid-cols-2"
               }`}
@@ -555,13 +561,19 @@ export function Header() {
               {activeSection.columns.map((col) => (
                 <div
                   key={col.heading}
-                  className={`flex flex-col ${activeSection.columns.length === 3 ? "p-6 gap-4" : "p-7 gap-5"}`}
+                  className={col.scroll ? "relative col-span-2" : `flex flex-col ${slots === 3 ? "p-6 gap-4" : "p-7 gap-5"}`}
                 >
+                  {/* A scrolling column is taken out of flow so the other columns set the panel height. */}
+                  <div className={col.scroll ? "absolute inset-0 flex flex-col gap-4 py-6 pl-6 pr-3" : "contents"}>
                   <span className="text-[12px] font-medium uppercase tracking-[0.06em] text-[#6B7280] dark:text-[#c6cccd]">
                     {col.heading}
                   </span>
 
-                  <ul className={`flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`}>
+                  <div
+                    data-uc-scroll={col.scroll ? "" : undefined}
+                    className={col.scroll ? "mega-scroll min-h-0 flex-1 overflow-y-auto overscroll-contain pr-3 pb-6 [mask-image:linear-gradient(to_bottom,black_80%,transparent)]" : "contents"}
+                  >
+                  <ul className={col.scroll ? "grid grid-cols-2 gap-x-6 gap-y-3" : `flex flex-col ${col.compact ? "gap-2.5" : "gap-3.5"}`}>
                     {col.items.map((item) => {
                       const isExternal =
                         item.external || item.href.startsWith("http");
@@ -618,6 +630,8 @@ export function Header() {
                       );
                     })}
                   </ul>
+                  </div>
+                  </div>
                 </div>
               ))}
             </div>

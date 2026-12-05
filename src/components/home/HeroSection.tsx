@@ -9,6 +9,10 @@ interface PartnerLogo {
   name: string;
   label: string;
   src: string;
+  /** White version's file name in /white-logo, when it differs from src's. */
+  darkFile?: string;
+  /** Size override for files with lots of transparent padding (height + negative margin keep the row height). */
+  size?: string;
 }
 
 interface Particle {
@@ -52,21 +56,21 @@ const HERO_PARTNER_LOGOS: PartnerLogo[] = [
   { name: "Meshpay", label: "Meshpay", src: "/images/partnerships/Meshpay.png" },
   { name: "Chaincode", label: "Chaincode", src: "/images/partnerships/chaincode.png" },
   { name: "Cryptofi", label: "Cryptofi", src: "/images/partnerships/Cryptofi-logo.png" },
-  { name: "Dehta Labs", label: "Dehta Labs", src: "/images/partnerships/Dehta%20labs.png" },
+  { name: "Dehta Labs", label: "Dehta Labs", src: "/images/partnerships/Dehta%20labs.png", size: "h-[48px] sm:h-[58px] -my-3 sm:-my-[15px]" },
   { name: "Avinex", label: "Avinex", src: "/images/partnerships/avinex.png" },
   { name: "BLYZ", label: "BLYZ", src: "/images/partnerships/BLYZ.png" },
-  { name: "Bhopal DAO", label: "Bhopal DAO", src: "/images/partnerships/Bhopal%20Dao.png" },
-  { name: "Hyper Sui", label: "Hyper Sui", src: "/images/partnerships/Hyper%20sui.png" },
+  { name: "Bhopal DAO", label: "Bhopal DAO", src: "/images/partnerships/Bhopal%20Dao.png", size: "h-[72px] sm:h-[88px] -my-6 sm:-my-[30px] max-w-[150px]" },
+  { name: "Hyper Sui", label: "Hyper Sui", src: "/images/partnerships/Hyper%20sui.png", size: "h-[48px] sm:h-[56px] -my-3 sm:-my-[14px]" },
   { name: "Kann Audits", label: "Kann Audits", src: "/images/partnerships/Kann%20Audits.png" },
-  { name: "Kryptoon", label: "Kryptoon", src: "/images/partnerships/Kryptoon.png" },
+  { name: "Kryptoon", label: "Kryptoon", src: "/images/partnerships/Kryptoon.png", size: "h-[52px] sm:h-[60px] -my-[14px] sm:-my-4" },
   { name: "Liquid Edge", label: "Liquid Edge", src: "/images/partnerships/Liquid%20Edge.png" },
   { name: "CWARE", label: "CWARE", src: "/images/partnerships/logo%20CWARE.png" },
   { name: "NR", label: "NR", src: "/images/partnerships/NR.png" },
-  { name: "Orbit", label: "Orbit", src: "/images/partnerships/Orbit%20logo.png" },
+  { name: "Orbit", label: "Orbit", src: "/images/partnerships/Orbit%20logo.png", size: "h-[60px] sm:h-[68px] -my-[18px] sm:-my-5 max-w-[150px]" },
   { name: "Shivacha Technologies", label: "Shivacha Technologies", src: "/images/partnerships/Shivacha%20Technologies.png" },
   { name: "W3S", label: "W3S", src: "/images/partnerships/W3S%20(1).png" },
-  { name: "Wagmi Tribe", label: "Wagmi Tribe", src: "/images/partnerships/Wagmi%20tribe.png" },
-  { name: "Wizz", label: "Wizz", src: "/images/partnerships/Wizz.png" },
+  { name: "Wagmi Tribe", label: "Wagmi Tribe", src: "/images/partnerships/Wagmi%20tribe.png", darkFile: "Wagmi tribe v1.png", size: "h-11 sm:h-[52px] -my-2.5 sm:-my-3" },
+  { name: "Wizz", label: "Wizz", src: "/images/partnerships/Wizz.png", darkFile: "Wizz v1.png" },
   { name: "Xender Lab", label: "Xender Lab", src: "/images/partnerships/Xender%20Lab.png" },
 ];
 
@@ -280,18 +284,21 @@ function PartnerMarquee() {
         }}
       >
         <div className="hero-partner-marquee flex w-max items-center gap-8 sm:gap-12 py-1">
-          {[...HERO_PARTNER_LOGOS, ...HERO_PARTNER_LOGOS].map((logo, idx) => (
-            <div
-              key={`${logo.name}-${idx}`}
-              className="flex items-center shrink-0 select-none opacity-90 hover:opacity-100 transition-opacity rounded-[6px] bg-white/80 dark:bg-white/95 px-3 py-1.5"
-            >
-              <img
-                src={logo.src}
-                alt={logo.name}
-                className="h-6 sm:h-7 w-auto max-w-[130px] object-contain"
-              />
-            </div>
-          ))}
+          {[...HERO_PARTNER_LOGOS, ...HERO_PARTNER_LOGOS].map((logo, idx) => {
+            // Same file name in both folders: dark logos for light mode, white logos for dark mode.
+            const file = logo.darkFile ?? decodeURIComponent(logo.src.slice(logo.src.lastIndexOf("/") + 1));
+            const cls = `${logo.size ?? "h-6 sm:h-7 max-w-[130px]"} w-auto object-contain`;
+            return (
+              <div
+                key={`${logo.name}-${idx}`}
+                aria-hidden={idx >= HERO_PARTNER_LOGOS.length || undefined}
+                className="flex items-center shrink-0 select-none opacity-80 hover:opacity-100 transition-opacity"
+              >
+                <img src={logo.src} alt={logo.name} className={`${cls} dark:hidden`} />
+                <img src={`/white-logo/${encodeURIComponent(file)}`} alt={logo.name} className={`${cls} hidden dark:block`} />
+              </div>
+            );
+          })}
         </div>
       </div>
 

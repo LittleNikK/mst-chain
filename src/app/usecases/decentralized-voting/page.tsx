@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { Check, X } from "lucide-react";
@@ -1017,6 +1018,7 @@ export default function DecentralizedVotingPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       <VotingHeroSection isLight={isLight} />
       <OverviewVotingSection isLight={isLight} />
       <ComparisonSection />

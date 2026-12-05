@@ -1,3 +1,4 @@
+import { SectionReveal } from "@/components/motion/SectionReveal";
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { getEventBySlug, getEvents } from "../_lib/cms";
@@ -46,6 +47,7 @@ export default async function EventDetailPage({ params }: { params: Params }) {
 
   return (
     <main className="flex-1 overflow-x-clip pt-[68px] sm:pt-[72px] bg-[#FFFFFF] dark:bg-[#000000]">
+      <SectionReveal />
       <EventDetailView event={event} more={more} />
     </main>
   );

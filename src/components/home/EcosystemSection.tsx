@@ -11,7 +11,7 @@ const ECOSYSTEM_PRODUCTS = [
     image: "/images/products/Bridgekey_card_img.jpg",
     description:
       "A secure multi-chain wallet for transactions, cross-chain transfers, and advanced security.",
-    href: "/developers",
+    href: "https://bridgekey.io/",
   },
   {
     name: "MST Buddy",
@@ -19,7 +19,7 @@ const ECOSYSTEM_PRODUCTS = [
     image: "/images/products/Buddy_card_img.jpg",
     description:
       "An AI assistant that explains, guides, and supports you across the MST ecosystem, 24/7.",
-    href: "/developers",
+    href: "https://buddy.mstblockchain.com/",
   },
   {
     name: "ChainPay",
@@ -27,7 +27,7 @@ const ECOSYSTEM_PRODUCTS = [
     image: "/images/products/ChainPay_card_img.jpg",
     description:
       "A crypto payment gateway with ultra-low fees, easy integration, and developer support.",
-    href: "/enterprise",
+    href: "https://chainpay.biz/",
   },
   {
     name: "ProofEasy",
@@ -35,7 +35,7 @@ const ECOSYSTEM_PRODUCTS = [
     image: "/images/products/Proof_easy_card_img.jpg",
     description:
       "Tamper-proof, instantly verifiable documents and credentials.",
-    href: "/enterprise",
+    href: "https://proofeasy.io/",
   },
   {
     name: "Masterstroke Academy",
@@ -43,7 +43,7 @@ const ECOSYSTEM_PRODUCTS = [
     image: "/images/products/Academy_card_img.jpg",
     description:
       "Hands-on Web3 training, real projects, and learning paths.",
-    href: "/about",
+    href: "https://masterstroke.academy/",
   },
 ];
 
@@ -234,6 +234,7 @@ export function EcosystemSection() {
                     <div className="pt-2">
                       <BrandButton
                         href={product.href}
+                        external
                         tone="light"
                         size="compact"
                         className="w-full"
@@ -279,6 +280,7 @@ export function EcosystemSection() {
 
                   <BrandButton
                     href={product.href}
+                    external
                     tone="light"
                     size="compact"
                     className="w-full"
