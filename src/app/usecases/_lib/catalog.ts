@@ -88,6 +88,36 @@ export const USE_CASES: UseCase[] = [
     group: "finance",
     live: true,
   },
+  {
+    slug: "freelance-marketplace",
+    label: "Freelance Marketplace",
+    shortLabel: "Freelance",
+    summary: "Milestone smart contract escrow",
+    description:
+      "Work, deliver, get paid. Smart contracts make it automatic, fair, and transparent.",
+    group: "finance",
+    live: true,
+  },
+  {
+    slug: "gold-commodity",
+    label: "Gold & Commodity",
+    shortLabel: "Gold & Commodity",
+    summary: "100% backed, fractional ownership",
+    description:
+      "The trust of gold. The accessibility of a digital wallet. The transparency of the blockchain.",
+    group: "finance",
+    live: true,
+  },
+  {
+    slug: "loyalty-rewards",
+    label: "Loyalty & Rewards",
+    shortLabel: "Loyalty",
+    summary: "Cross-brand, customer-owned tokens",
+    description:
+      "Loyalty tokens with real value. No expiry surprises. No locked-in redemptions.",
+    group: "finance",
+    live: true,
+  },
   // Identity & Apps
   {
     slug: "digital-identity",
@@ -99,12 +129,42 @@ export const USE_CASES: UseCase[] = [
     live: true,
   },
   {
+    slug: "healthcare-records",
+    label: "Healthcare Records",
+    shortLabel: "Healthcare",
+    summary: "Patient-controlled medical data",
+    description:
+      "Patients control their medical data. Doctors get what they need instantly.",
+    group: "trust",
+    live: true,
+  },
+  {
+    slug: "land-records",
+    label: "Land Records",
+    shortLabel: "Land Records",
+    summary: "Immutable title & provenance",
+    description:
+      "If it is on the blockchain, it cannot be forged, duplicated, or disputed.",
+    group: "trust",
+    live: true,
+  },
+  {
     slug: "on-chain-certificate",
     label: "On-Chain Certificates",
     shortLabel: "Certificates",
     summary: "Tamper-proof, QR-verified",
     description:
       "Every certificate gets a unique fingerprint locked on the blockchain. Fraud becomes structurally impossible.",
+    group: "trust",
+    live: true,
+  },
+  {
+    slug: "education-credentials",
+    label: "Education Credentials",
+    shortLabel: "Education",
+    summary: "Permanent, QR-verified degrees",
+    description:
+      "Degrees that cannot be faked. Records that last forever. Trust that travels globally.",
     group: "trust",
     live: true,
   },
