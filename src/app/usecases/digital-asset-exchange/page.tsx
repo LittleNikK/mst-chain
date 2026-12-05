@@ -861,8 +861,8 @@ function ProtocolStageVisual({ id }: { id: string }) {
             <circle cx="180" cy="60" r="42" stroke="#ff8a93" strokeOpacity="0.3" strokeWidth="1.2" strokeDasharray="4 4" />
             {[0, 60, 120, 180, 240, 300].map((deg, idx) => {
                 const rad = (deg * Math.PI) / 180;
-                const cx = 180 + Math.cos(rad) * 42;
-                const cy = 60 + Math.sin(rad) * 42;
+                const cx = +(180 + Math.cos(rad) * 42).toFixed(3);
+                const cy = +(60 + Math.sin(rad) * 42).toFixed(3);
                 const highlighted = idx % 2 === 0;
                 return (
                     <g key={deg}>

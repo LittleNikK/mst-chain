@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import { Cpu, KeyRound, Sparkles } from "lucide-react";
@@ -356,6 +357,7 @@ export function ProtocolContent() {
 
   return (
     <main className="flex-1 bg-[#FFFFFF] dark:bg-[#000000] text-[#131314] dark:text-[#F5F5F5] overflow-x-clip">
+      <SectionReveal />
       <style>{`
         @keyframes protoSpinSlow {
           from { transform: rotate(0deg); }

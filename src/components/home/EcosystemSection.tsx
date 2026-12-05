@@ -118,7 +118,7 @@ export function EcosystemSection() {
     <section
       ref={sectionRef}
       aria-label="Ecosystem Products"
-      className="relative z-[25] w-full bg-[#FFFFFF] dark:bg-[#000000] lg:h-[165vh]"
+      className="relative z-[25] w-full bg-[#FFFFFF] dark:bg-[#000000] lg:h-[165vh] lg:-mt-[max(0px,calc((100vh-720px)/2))]"
     >
       {/* Feathered Top Curtain Edge */}
       <div

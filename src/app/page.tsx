@@ -38,7 +38,7 @@ export default async function HomePage() {
       <Industries />
       <BuildersSection />
       <BlogSection posts={latestPosts} />
-      <ReadyToBuildSection />
+      <ReadyToBuildSection className="lg:-mt-[max(0px,calc((100vh-600px)/2))]" />
       <NewsletterSection />
       <ScrollToTopButton />
     </main>

@@ -138,8 +138,8 @@ function WireShape({
           return (
             <circle
               key={i}
-              cx={Math.cos(a) * 16}
-              cy={Math.sin(a) * 16}
+              cx={+(Math.cos(a) * 16).toFixed(3)}
+              cy={+(Math.sin(a) * 16).toFixed(3)}
               r="20"
             />
           );

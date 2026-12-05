@@ -215,7 +215,7 @@ export function BlogSection({ posts }: { posts?: HomeBlogPost[] }) {
     <section
       ref={sectionRef}
       aria-label="Blog & Community"
-      className="relative w-full overflow-x-clip bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white"
+      className="relative w-full overflow-x-clip bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white lg:-mt-[max(0px,calc((100vh-600px)/2))]"
       style={{
         minHeight: scrollRunway > 0 ? `calc(100vh + ${scrollRunway}px)` : undefined,
       }}

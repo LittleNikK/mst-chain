@@ -169,7 +169,7 @@ export function Industries() {
       />
 
       {/* Sticky Full-Screen Desktop Stage */}
-      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-8 overflow-hidden">
+      <div className="lg:sticky lg:top-0 lg:h-screen relative w-full lg:min-h-screen flex flex-col justify-center py-12 sm:py-16 lg:py-8 overflow-hidden">
         {/* Inner Top Edge Seamless Fade */}
         <div
           aria-hidden="true"

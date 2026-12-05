@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -403,6 +404,7 @@ export default function ValidatorPage() {
 
   return (
     <main className="w-full bg-[#E6E7E9] dark:bg-[#000000] text-[#131314] dark:text-[#FFFFFF]">
+      <SectionReveal />
       {/* ============================================================
           SECTION 1: HERO
           ============================================================ */}

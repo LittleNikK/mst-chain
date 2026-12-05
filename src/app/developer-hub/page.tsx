@@ -1,4 +1,5 @@
 "use client";
+import { SectionReveal } from "@/components/motion/SectionReveal";
 
 import React, { useEffect, useRef, useState } from "react";
 import {
@@ -1605,6 +1606,7 @@ export default function DeveloperHubPage() {
 
   return (
     <main className="relative flex-1 w-full bg-[#EFEFEE] dark:bg-[#000000] text-[#131314] dark:text-white">
+      <SectionReveal />
       {/* Hero Section */}
       <section className="relative flex flex-col justify-between min-h-screen overflow-hidden border-b border-[#131314]/10 dark:border-white/10 bg-[#E6E7E9] dark:bg-[#000000] text-[#131314] dark:text-white pt-24 sm:pt-28">
         <div

@@ -29,7 +29,7 @@ export function BuildersSection() {
     <section
       ref={sectionRef}
       aria-label="MST Resource Hub"
-      className="relative z-[35] w-full bg-[#FFFFFF] dark:bg-[#000000] py-10 sm:py-14 lg:py-16 overflow-x-clip"
+      className="relative z-[35] w-full bg-[#FFFFFF] dark:bg-[#000000] py-10 sm:py-14 lg:py-16 lg:-mt-[max(0px,calc((100vh-760px)/2))] overflow-x-clip"
     >
       {/* Feathered Top Curtain Edge */}
       <div
